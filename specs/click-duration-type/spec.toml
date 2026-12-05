@@ -1,0 +1,7 @@
+id = "click-duration-type"
+title = "Add a click.Duration parameter type"
+category = "param-type"
+interaction = "value conversion"
+difficulty = "medium"
+new_symbols = ["Duration"]
+generated_by = "claude-opus-5.5 (interactive proposal), validated by taskfactory"

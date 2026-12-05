@@ -1,0 +1,2141 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+..................................................x..................... [ 14%]
+........................................................................ [ 19%]
+..................................................................FFFFFF [ 24%]
+FFFFFFFFFFFFFFFFFFFFFFF................................................. [ 29%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 72%]
+................................sssssssssssssssssssss................ss. [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_valid_durations[90s-expected0] ______________________
+
+value = '90s', expected = datetime.timedelta(seconds=90)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", timedelta(seconds=90)),
+            ("45", timedelta(seconds=45)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("2d4h", timedelta(days=2, hours=4)),
+            ("1m500ms", timedelta(minutes=1, milliseconds=500)),
+            ("250ms", timedelta(milliseconds=250)),
+            ("1d2h3m4s5ms", timedelta(days=1, hours=2, minutes=3, seconds=4, milliseconds=5)),
+            ("  5m  ", timedelta(minutes=5)),
+            ("0s", timedelta(0)),
+        ],
+    )
+    def test_valid_durations(value, expected):
+>       assert click.Duration().convert(value, None, None) == expected
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+______________________ test_valid_durations[45-expected1] ______________________
+
+value = '45', expected = datetime.timedelta(seconds=45)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", timedelta(seconds=90)),
+            ("45", timedelta(seconds=45)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("2d4h", timedelta(days=2, hours=4)),
+            ("1m500ms", timedelta(minutes=1, milliseconds=500)),
+            ("250ms", timedelta(milliseconds=250)),
+            ("1d2h3m4s5ms", timedelta(days=1, hours=2, minutes=3, seconds=4, milliseconds=5)),
+            ("  5m  ", timedelta(minutes=5)),
+            ("0s", timedelta(0)),
+        ],
+    )
+    def test_valid_durations(value, expected):
+>       assert click.Duration().convert(value, None, None) == expected
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+____________________ test_valid_durations[1h30m-expected2] _____________________
+
+value = '1h30m', expected = datetime.timedelta(seconds=5400)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", timedelta(seconds=90)),
+            ("45", timedelta(seconds=45)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("2d4h", timedelta(days=2, hours=4)),
+            ("1m500ms", timedelta(minutes=1, milliseconds=500)),
+            ("250ms", timedelta(milliseconds=250)),
+            ("1d2h3m4s5ms", timedelta(days=1, hours=2, minutes=3, seconds=4, milliseconds=5)),
+            ("  5m  ", timedelta(minutes=5)),
+            ("0s", timedelta(0)),
+        ],
+    )
+    def test_valid_durations(value, expected):
+>       assert click.Duration().convert(value, None, None) == expected
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+_____________________ test_valid_durations[2d4h-expected3] _____________________
+
+value = '2d4h', expected = datetime.timedelta(days=2, seconds=14400)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", timedelta(seconds=90)),
+            ("45", timedelta(seconds=45)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("2d4h", timedelta(days=2, hours=4)),
+            ("1m500ms", timedelta(minutes=1, milliseconds=500)),
+            ("250ms", timedelta(milliseconds=250)),
+            ("1d2h3m4s5ms", timedelta(days=1, hours=2, minutes=3, seconds=4, milliseconds=5)),
+            ("  5m  ", timedelta(minutes=5)),
+            ("0s", timedelta(0)),
+        ],
+    )
+    def test_valid_durations(value, expected):
+>       assert click.Duration().convert(value, None, None) == expected
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+___________________ test_valid_durations[1m500ms-expected4] ____________________
+
+value = '1m500ms'
+expected = datetime.timedelta(seconds=60, microseconds=500000)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", timedelta(seconds=90)),
+            ("45", timedelta(seconds=45)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("2d4h", timedelta(days=2, hours=4)),
+            ("1m500ms", timedelta(minutes=1, milliseconds=500)),
+            ("250ms", timedelta(milliseconds=250)),
+            ("1d2h3m4s5ms", timedelta(days=1, hours=2, minutes=3, seconds=4, milliseconds=5)),
+            ("  5m  ", timedelta(minutes=5)),
+            ("0s", timedelta(0)),
+        ],
+    )
+    def test_valid_durations(value, expected):
+>       assert click.Duration().convert(value, None, None) == expected
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+____________________ test_valid_durations[250ms-expected5] _____________________
+
+value = '250ms', expected = datetime.timedelta(microseconds=250000)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", timedelta(seconds=90)),
+            ("45", timedelta(seconds=45)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("2d4h", timedelta(days=2, hours=4)),
+            ("1m500ms", timedelta(minutes=1, milliseconds=500)),
+            ("250ms", timedelta(milliseconds=250)),
+            ("1d2h3m4s5ms", timedelta(days=1, hours=2, minutes=3, seconds=4, milliseconds=5)),
+            ("  5m  ", timedelta(minutes=5)),
+            ("0s", timedelta(0)),
+        ],
+    )
+    def test_valid_durations(value, expected):
+>       assert click.Duration().convert(value, None, None) == expected
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+_________________ test_valid_durations[1d2h3m4s5ms-expected6] __________________
+
+value = '1d2h3m4s5ms'
+expected = datetime.timedelta(days=1, seconds=7384, microseconds=5000)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", timedelta(seconds=90)),
+            ("45", timedelta(seconds=45)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("2d4h", timedelta(days=2, hours=4)),
+            ("1m500ms", timedelta(minutes=1, milliseconds=500)),
+            ("250ms", timedelta(milliseconds=250)),
+            ("1d2h3m4s5ms", timedelta(days=1, hours=2, minutes=3, seconds=4, milliseconds=5)),
+            ("  5m  ", timedelta(minutes=5)),
+            ("0s", timedelta(0)),
+        ],
+    )
+    def test_valid_durations(value, expected):
+>       assert click.Duration().convert(value, None, None) == expected
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+____________________ test_valid_durations[  5m  -expected7] ____________________
+
+value = '  5m  ', expected = datetime.timedelta(seconds=300)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", timedelta(seconds=90)),
+            ("45", timedelta(seconds=45)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("2d4h", timedelta(days=2, hours=4)),
+            ("1m500ms", timedelta(minutes=1, milliseconds=500)),
+            ("250ms", timedelta(milliseconds=250)),
+            ("1d2h3m4s5ms", timedelta(days=1, hours=2, minutes=3, seconds=4, milliseconds=5)),
+            ("  5m  ", timedelta(minutes=5)),
+            ("0s", timedelta(0)),
+        ],
+    )
+    def test_valid_durations(value, expected):
+>       assert click.Duration().convert(value, None, None) == expected
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+______________________ test_valid_durations[0s-expected8] ______________________
+
+value = '0s', expected = datetime.timedelta(0)
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90s", timedelta(seconds=90)),
+            ("45", timedelta(seconds=45)),
+            ("1h30m", timedelta(hours=1, minutes=30)),
+            ("2d4h", timedelta(days=2, hours=4)),
+            ("1m500ms", timedelta(minutes=1, milliseconds=500)),
+            ("250ms", timedelta(milliseconds=250)),
+            ("1d2h3m4s5ms", timedelta(days=1, hours=2, minutes=3, seconds=4, milliseconds=5)),
+            ("  5m  ", timedelta(minutes=5)),
+            ("0s", timedelta(0)),
+        ],
+    )
+    def test_valid_durations(value, expected):
+>       assert click.Duration().convert(value, None, None) == expected
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+___________________________ test_invalid_durations[] ___________________________
+
+value = ''
+
+    @pytest.mark.parametrize(
+        "value", ["", "1x", "30m1h", "m", "-5s", "1.5h", "1h 30m", "5M", "1h1h", "ms"]
+    )
+    def test_invalid_durations(value):
+        with pytest.raises(click.BadParameter) as exc_info:
+>           click.Duration().convert(value, None, None)
+            ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+__________________________ test_invalid_durations[1x] __________________________
+
+value = '1x'
+
+    @pytest.mark.parametrize(
+        "value", ["", "1x", "30m1h", "m", "-5s", "1.5h", "1h 30m", "5M", "1h1h", "ms"]
+    )
+    def test_invalid_durations(value):
+        with pytest.raises(click.BadParameter) as exc_info:
+>           click.Duration().convert(value, None, None)
+            ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+________________________ test_invalid_durations[30m1h] _________________________
+
+value = '30m1h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "1x", "30m1h", "m", "-5s", "1.5h", "1h 30m", "5M", "1h1h", "ms"]
+    )
+    def test_invalid_durations(value):
+        with pytest.raises(click.BadParameter) as exc_info:
+>           click.Duration().convert(value, None, None)
+            ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+__________________________ test_invalid_durations[m] ___________________________
+
+value = 'm'
+
+    @pytest.mark.parametrize(
+        "value", ["", "1x", "30m1h", "m", "-5s", "1.5h", "1h 30m", "5M", "1h1h", "ms"]
+    )
+    def test_invalid_durations(value):
+        with pytest.raises(click.BadParameter) as exc_info:
+>           click.Duration().convert(value, None, None)
+            ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+_________________________ test_invalid_durations[-5s] __________________________
+
+value = '-5s'
+
+    @pytest.mark.parametrize(
+        "value", ["", "1x", "30m1h", "m", "-5s", "1.5h", "1h 30m", "5M", "1h1h", "ms"]
+    )
+    def test_invalid_durations(value):
+        with pytest.raises(click.BadParameter) as exc_info:
+>           click.Duration().convert(value, None, None)
+            ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+_________________________ test_invalid_durations[1.5h] _________________________
+
+value = '1.5h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "1x", "30m1h", "m", "-5s", "1.5h", "1h 30m", "5M", "1h1h", "ms"]
+    )
+    def test_invalid_durations(value):
+        with pytest.raises(click.BadParameter) as exc_info:
+>           click.Duration().convert(value, None, None)
+            ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+________________________ test_invalid_durations[1h 30m] ________________________
+
+value = '1h 30m'
+
+    @pytest.mark.parametrize(
+        "value", ["", "1x", "30m1h", "m", "-5s", "1.5h", "1h 30m", "5M", "1h1h", "ms"]
+    )
+    def test_invalid_durations(value):
+        with pytest.raises(click.BadParameter) as exc_info:
+>           click.Duration().convert(value, None, None)
+            ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+__________________________ test_invalid_durations[5M] __________________________
+
+value = '5M'
+
+    @pytest.mark.parametrize(
+        "value", ["", "1x", "30m1h", "m", "-5s", "1.5h", "1h 30m", "5M", "1h1h", "ms"]
+    )
+    def test_invalid_durations(value):
+        with pytest.raises(click.BadParameter) as exc_info:
+>           click.Duration().convert(value, None, None)
+            ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+_________________________ test_invalid_durations[1h1h] _________________________
+
+value = '1h1h'
+
+    @pytest.mark.parametrize(
+        "value", ["", "1x", "30m1h", "m", "-5s", "1.5h", "1h 30m", "5M", "1h1h", "ms"]
+    )
+    def test_invalid_durations(value):
+        with pytest.raises(click.BadParameter) as exc_info:
+>           click.Duration().convert(value, None, None)
+            ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+__________________________ test_invalid_durations[ms] __________________________
+
+value = 'ms'
+
+    @pytest.mark.parametrize(
+        "value", ["", "1x", "30m1h", "m", "-5s", "1.5h", "1h 30m", "5M", "1h1h", "ms"]
+    )
+    def test_invalid_durations(value):
+        with pytest.raises(click.BadParameter) as exc_info:
+>           click.Duration().convert(value, None, None)
+            ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+__________________________ test_timedelta_passthrough __________________________
+
+    def test_timedelta_passthrough():
+        td = timedelta(minutes=3)
+>       assert click.Duration().convert(td, None, None) is td
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+___________________________ test_option_integration ____________________________
+
+    def test_option_integration():
+>       result = CliRunner().invoke(_cli(), ["--timeout", "1h30m"])
+                                    ^^^^^^
+
+tests/test_feature_duration.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_duration.py:11: in _cli
+    @click.option("--timeout", type=click.Duration(**type_kwargs))
+                                    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+___________________ test_option_invalid_reports_usage_error ____________________
+
+    def test_option_invalid_reports_usage_error():
+>       result = CliRunner().invoke(_cli(), ["--timeout", "soon"])
+                                    ^^^^^^
+
+tests/test_feature_duration.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_duration.py:11: in _cli
+    @click.option("--timeout", type=click.Duration(**type_kwargs))
+                                    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+______________________________ test_minimum_bound ______________________________
+
+    def test_minimum_bound():
+>       cli = _cli(min=timedelta(seconds=10))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_duration.py:11: in _cli
+    @click.option("--timeout", type=click.Duration(**type_kwargs))
+                                    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+______________________________ test_maximum_bound ______________________________
+
+    def test_maximum_bound():
+>       cli = _cli(max=timedelta(hours=1))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_duration.py:11: in _cli
+    @click.option("--timeout", type=click.Duration(**type_kwargs))
+                                    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+____________________ test_bounds_apply_to_timedelta_values _____________________
+
+    def test_bounds_apply_to_timedelta_values():
+        with pytest.raises(click.BadParameter):
+>           click.Duration(max=timedelta(seconds=1)).convert(
+            ^^^^^^^^^^^^^^
+                timedelta(seconds=2), None, None
+            )
+
+tests/test_feature_duration.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+___________________________ test_default_and_envvar ____________________________
+
+    def test_default_and_envvar():
+        @click.command()
+>       @click.option("--wait", type=click.Duration(), default="2m", envvar="WAIT")
+                                     ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+__________________________ test_help_metavar_and_name __________________________
+
+    def test_help_metavar_and_name():
+>       result = CliRunner().invoke(_cli(), ["--help"])
+                                    ^^^^^^
+
+tests/test_feature_duration.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_duration.py:11: in _cli
+    @click.option("--timeout", type=click.Duration(**type_kwargs))
+                                    ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+________________________________ test_info_dict ________________________________
+
+    def test_info_dict():
+>       info = click.Duration(min=timedelta(seconds=1)).to_info_dict()
+               ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+__________________________________ test_repr ___________________________________
+
+    def test_repr():
+>       assert repr(click.Duration()) == "Duration"
+                    ^^^^^^^^^^^^^^
+
+tests/test_feature_duration.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'Duration'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+            import warnings
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+>       raise AttributeError(name)
+E       AttributeError: Duration
+
+/app/src/click/__init__.py:124: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_duration.py::test_valid_durations[90s-expected0] - ...
+FAILED tests/test_feature_duration.py::test_valid_durations[45-expected1] - A...
+FAILED tests/test_feature_duration.py::test_valid_durations[1h30m-expected2]
+FAILED tests/test_feature_duration.py::test_valid_durations[2d4h-expected3]
+FAILED tests/test_feature_duration.py::test_valid_durations[1m500ms-expected4]
+FAILED tests/test_feature_duration.py::test_valid_durations[250ms-expected5]
+FAILED tests/test_feature_duration.py::test_valid_durations[1d2h3m4s5ms-expected6]
+FAILED tests/test_feature_duration.py::test_valid_durations[  5m  -expected7]
+FAILED tests/test_feature_duration.py::test_valid_durations[0s-expected8] - A...
+FAILED tests/test_feature_duration.py::test_invalid_durations[] - AttributeEr...
+FAILED tests/test_feature_duration.py::test_invalid_durations[1x] - Attribute...
+FAILED tests/test_feature_duration.py::test_invalid_durations[30m1h] - Attrib...
+FAILED tests/test_feature_duration.py::test_invalid_durations[m] - AttributeE...
+FAILED tests/test_feature_duration.py::test_invalid_durations[-5s] - Attribut...
+FAILED tests/test_feature_duration.py::test_invalid_durations[1.5h] - Attribu...
+FAILED tests/test_feature_duration.py::test_invalid_durations[1h 30m] - Attri...
+FAILED tests/test_feature_duration.py::test_invalid_durations[5M] - Attribute...
+FAILED tests/test_feature_duration.py::test_invalid_durations[1h1h] - Attribu...
+FAILED tests/test_feature_duration.py::test_invalid_durations[ms] - Attribute...
+FAILED tests/test_feature_duration.py::test_timedelta_passthrough - Attribute...
+FAILED tests/test_feature_duration.py::test_option_integration - AttributeErr...
+FAILED tests/test_feature_duration.py::test_option_invalid_reports_usage_error
+FAILED tests/test_feature_duration.py::test_minimum_bound - AttributeError: D...
+FAILED tests/test_feature_duration.py::test_maximum_bound - AttributeError: D...
+FAILED tests/test_feature_duration.py::test_bounds_apply_to_timedelta_values
+FAILED tests/test_feature_duration.py::test_default_and_envvar - AttributeErr...
+FAILED tests/test_feature_duration.py::test_help_metavar_and_name - Attribute...
+FAILED tests/test_feature_duration.py::test_info_dict - AttributeError: Duration
+FAILED tests/test_feature_duration.py::test_repr - AttributeError: Duration
+29 failed, 1436 passed, 23 skipped, 30000 deselected, 1 xfailed in 4.44s
+pytest exit code: 1

@@ -1,0 +1,92 @@
+[
+  {
+    "task": "click-command-aliases",
+    "mode": "harbor-emulation",
+    "ok": true,
+    "nop": {
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    "oracle": {
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true
+    }
+  },
+  {
+    "task": "click-duration-type",
+    "mode": "harbor-emulation",
+    "ok": true,
+    "nop": {
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    "oracle": {
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true
+    }
+  },
+  {
+    "task": "click-exclusive-options",
+    "mode": "harbor-emulation",
+    "ok": true,
+    "nop": {
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    "oracle": {
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true
+    }
+  },
+  {
+    "task": "click-option-help-groups",
+    "mode": "harbor-emulation",
+    "ok": true,
+    "nop": {
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    "oracle": {
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true
+    }
+  },
+  {
+    "task": "click-path-extensions",
+    "mode": "harbor-emulation",
+    "ok": true,
+    "nop": {
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    "oracle": {
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true
+    }
+  },
+  {
+    "task": "click-prompt-max-attempts",
+    "mode": "harbor-emulation",
+    "ok": true,
+    "nop": {
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    "oracle": {
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true
+    }
+  }
+]

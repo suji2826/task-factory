@@ -1,0 +1,6 @@
+.cache/
+__pycache__/
+*.pyc
+.venv/
+evidence/harbor/
+evidence/harbor_emulation/_worktrees/

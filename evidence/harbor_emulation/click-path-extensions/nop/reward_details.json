@@ -1,0 +1,27 @@
+{
+  "reward": 0.0,
+  "fail_to_pass_total": 17,
+  "fail_to_pass_passed": 0,
+  "fail_to_pass_failing": [
+    "tests/test_feature_path_extensions.py::test_accepted[DATA.JSON]",
+    "tests/test_feature_path_extensions.py::test_accepted[a.json]",
+    "tests/test_feature_path_extensions.py::test_accepted[dir/b.yaml]",
+    "tests/test_feature_path_extensions.py::test_accepted[x.tar.gz]",
+    "tests/test_feature_path_extensions.py::test_dash_is_exempt",
+    "tests/test_feature_path_extensions.py::test_empty_sequence_rejected",
+    "tests/test_feature_path_extensions.py::test_existing_checks_still_apply_after_extension",
+    "tests/test_feature_path_extensions.py::test_extension_checked_before_existence",
+    "tests/test_feature_path_extensions.py::test_file_type_name_in_message",
+    "tests/test_feature_path_extensions.py::test_info_dict_unchanged",
+    "tests/test_feature_path_extensions.py::test_normalised_attribute",
+    "tests/test_feature_path_extensions.py::test_path_type_still_applied",
+    "tests/test_feature_path_extensions.py::test_rejected[.json]",
+    "tests/test_feature_path_extensions.py::test_rejected[a.json.bak]",
+    "tests/test_feature_path_extensions.py::test_rejected[json]",
+    "tests/test_feature_path_extensions.py::test_rejected[notes.txt]",
+    "tests/test_feature_path_extensions.py::test_rejected[x.gz]"
+  ],
+  "pass_to_pass_total": 1437,
+  "pass_to_pass_failed": [],
+  "pass_to_pass_failed_count": 0
+}

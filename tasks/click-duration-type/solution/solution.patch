@@ -1,0 +1,122 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index fa485a0..d2c0ad9 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -53,6 +53,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index e71c1c2..d8feb01 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -6,7 +6,9 @@ import os
+ import stat
+ import sys
+ import typing as t
++import re
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -727,6 +729,95 @@ class BoolParamType(ParamType):
+         return "BOOL"
+ 
+ 
++class Duration(ParamType):
++    """Convert a human-friendly duration string into a
++    :class:`datetime.timedelta`.
++
++    A duration is one or more ``<integer><unit>`` segments written
++    without separators, for example ``90s``, ``1h30m`` or ``2d4h``.
++    Supported units, which must appear at most once and from largest
++    to smallest, are ``d`` (days), ``h`` (hours), ``m`` (minutes),
++    ``s`` (seconds) and ``ms`` (milliseconds). A bare integer such as
++    ``45`` is interpreted as seconds.
++
++    :param min: Optional minimum allowed :class:`~datetime.timedelta`
++        (inclusive).
++    :param max: Optional maximum allowed :class:`~datetime.timedelta`
++        (inclusive).
++    """
++
++    name = "duration"
++
++    _pattern = re.compile(
++        r"(?:(?P<d>\d+)d)?(?:(?P<h>\d+)h)?(?:(?P<m>\d+)m(?!s))?"
++        r"(?:(?P<s>\d+)s)?(?:(?P<ms>\d+)ms)?"
++    )
++
++    def __init__(
++        self, min: timedelta | None = None, max: timedelta | None = None
++    ) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict["min"] = self.min
++        info_dict["max"] = self.max
++        return info_dict
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        if isinstance(value, timedelta):
++            rv = value
++        else:
++            text = str(value).strip()
++
++            if text.isdigit():
++                rv = timedelta(seconds=int(text))
++            else:
++                match = self._pattern.fullmatch(text)
++
++                if not text or match is None or not any(match.groups()):
++                    self.fail(
++                        _("{value!r} is not a valid duration.").format(value=value),
++                        param,
++                        ctx,
++                    )
++
++                parts = {k: int(v) for k, v in match.groupdict().items() if v}
++                rv = timedelta(
++                    days=parts.get("d", 0),
++                    hours=parts.get("h", 0),
++                    minutes=parts.get("m", 0),
++                    seconds=parts.get("s", 0),
++                    milliseconds=parts.get("ms", 0),
++                )
++
++        if self.min is not None and rv < self.min:
++            self.fail(
++                _("Duration {value} is shorter than the minimum {min}.").format(
++                    value=rv, min=self.min
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and rv > self.max:
++            self.fail(
++                _("Duration {value} is longer than the maximum {max}.").format(
++                    value=rv, max=self.max
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class UUIDParameterType(ParamType):
+     name = "uuid"
+ 

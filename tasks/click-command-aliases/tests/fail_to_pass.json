@@ -1,0 +1,14 @@
+[
+  "tests/test_feature_aliases.py::test_alias_via_add_command",
+  "tests/test_feature_aliases.py::test_aliases_attribute",
+  "tests/test_feature_aliases.py::test_aliases_in_chained_group",
+  "tests/test_feature_aliases.py::test_command_registered_twice_reports_first_registered_name",
+  "tests/test_feature_aliases.py::test_get_command_resolves_alias",
+  "tests/test_feature_aliases.py::test_help_shows_aliases",
+  "tests/test_feature_aliases.py::test_invoke_by_alias",
+  "tests/test_feature_aliases.py::test_invoke_by_second_alias_and_explicit_name",
+  "tests/test_feature_aliases.py::test_list_commands_excludes_aliases",
+  "tests/test_feature_aliases.py::test_real_command_name_wins_over_alias",
+  "tests/test_feature_aliases.py::test_subcommand_help_uses_registered_name",
+  "tests/test_feature_aliases.py::test_unknown_command_error_unchanged"
+]

@@ -1,0 +1,258 @@
+{
+  "spec_id": "click-prompt-max-attempts",
+  "ok": true,
+  "problems": [],
+  "warnings": [],
+  "stats": {
+    "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "existing_tests_at_base": 1460,
+    "existing_passing_at_base": 1436,
+    "feature_tests": 14,
+    "feature_tests_passing_at_base_(guards)": 1,
+    "fail_to_pass": 13,
+    "pass_to_pass": 1437,
+    "flaky": 0,
+    "solution_files": [
+      "src/click/core.py",
+      "src/click/termui.py"
+    ],
+    "solution_added_lines": 36,
+    "mutants": 23,
+    "mutants_killed": 23,
+    "mutation_score": 1.0
+  },
+  "fail_to_pass_count": 13,
+  "pass_to_pass_count": 1437,
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "src/click/core.py",
+      "line": 2764,
+      "operator": "and -> or",
+      "original": "        if prompt_max_attempts is not None and prompt_max_attempts < 1:",
+      "replacement": "        if prompt_max_attempts is not None or prompt_max_attempts < 1:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M02",
+      "file": "src/click/core.py",
+      "line": 2764,
+      "operator": "cmp < -> <=",
+      "original": "        if prompt_max_attempts is not None and prompt_max_attempts < 1:",
+      "replacement": "        if prompt_max_attempts is not None and prompt_max_attempts <= 1:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M03",
+      "file": "src/click/core.py",
+      "line": 2764,
+      "operator": "is not None -> is None",
+      "original": "        if prompt_max_attempts is not None and prompt_max_attempts < 1:",
+      "replacement": "        if prompt_max_attempts is None and prompt_max_attempts < 1:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M04",
+      "file": "src/click/core.py",
+      "line": 2765,
+      "operator": "delete statement",
+      "original": "raise ValueError(\"'prompt_max_attempts' must be at least 1.\")",
+      "replacement": "            pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M05",
+      "file": "src/click/core.py",
+      "line": 2765,
+      "operator": "string literal emptied",
+      "original": "            raise ValueError(\"'prompt_max_attempts' must be at least 1.\")",
+      "replacement": "            raise ValueError(\"\")\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M06",
+      "file": "src/click/core.py",
+      "line": 2795,
+      "operator": "delete statement",
+      "original": "self.prompt_max_attempts = prompt_max_attempts",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M07",
+      "file": "src/click/core.py",
+      "line": 3221,
+      "operator": "is not None -> is None",
+      "original": "        if self.prompt_max_attempts is not None:",
+      "replacement": "        if self.prompt_max_attempts is None:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M08",
+      "file": "src/click/core.py",
+      "line": 3222,
+      "operator": "delete statement",
+      "original": "prompt_kwargs[\"max_attempts\"] = self.prompt_max_attempts",
+      "replacement": "            pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M09",
+      "file": "src/click/core.py",
+      "line": 3222,
+      "operator": "string literal emptied",
+      "original": "            prompt_kwargs[\"max_attempts\"] = self.prompt_max_attempts",
+      "replacement": "            prompt_kwargs[\"\"] = self.prompt_max_attempts\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M10",
+      "file": "src/click/termui.py",
+      "line": 169,
+      "operator": "and -> or",
+      "original": "    if max_attempts is not None and max_attempts < 1:",
+      "replacement": "    if max_attempts is not None or max_attempts < 1:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M11",
+      "file": "src/click/termui.py",
+      "line": 169,
+      "operator": "cmp < -> <=",
+      "original": "    if max_attempts is not None and max_attempts < 1:",
+      "replacement": "    if max_attempts is not None and max_attempts <= 1:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M12",
+      "file": "src/click/termui.py",
+      "line": 169,
+      "operator": "is not None -> is None",
+      "original": "    if max_attempts is not None and max_attempts < 1:",
+      "replacement": "    if max_attempts is None and max_attempts < 1:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M13",
+      "file": "src/click/termui.py",
+      "line": 170,
+      "operator": "delete statement",
+      "original": "raise ValueError(\"max_attempts must be at least 1.\")",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M14",
+      "file": "src/click/termui.py",
+      "line": 170,
+      "operator": "string literal emptied",
+      "original": "        raise ValueError(\"max_attempts must be at least 1.\")",
+      "replacement": "        raise ValueError(\"\")\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M15",
+      "file": "src/click/termui.py",
+      "line": 178,
+      "operator": "delete statement",
+      "original": "nonlocal failed_attempts",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M16",
+      "file": "src/click/termui.py",
+      "line": 179,
+      "operator": "+1 -> +0",
+      "original": "        failed_attempts += 1",
+      "replacement": "        failed_attempts += 0\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M17",
+      "file": "src/click/termui.py",
+      "line": 179,
+      "operator": "delete statement",
+      "original": "failed_attempts += 1",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M18",
+      "file": "src/click/termui.py",
+      "line": 181,
+      "operator": "and -> or",
+      "original": "        if max_attempts is not None and failed_attempts >= max_attempts:",
+      "replacement": "        if max_attempts is not None or failed_attempts >= max_attempts:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M19",
+      "file": "src/click/termui.py",
+      "line": 181,
+      "operator": "cmp >= -> >",
+      "original": "        if max_attempts is not None and failed_attempts >= max_attempts:",
+      "replacement": "        if max_attempts is not None and failed_attempts > max_attempts:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M20",
+      "file": "src/click/termui.py",
+      "line": 181,
+      "operator": "is not None -> is None",
+      "original": "        if max_attempts is not None and failed_attempts >= max_attempts:",
+      "replacement": "        if max_attempts is None and failed_attempts >= max_attempts:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M21",
+      "file": "src/click/termui.py",
+      "line": 190,
+      "operator": "delete statement",
+      "original": "raise Abort()",
+      "replacement": "            pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M22",
+      "file": "src/click/termui.py",
+      "line": 217,
+      "operator": "delete statement",
+      "original": "register_failure()",
+      "replacement": "            pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M23",
+      "file": "src/click/termui.py",
+      "line": 229,
+      "operator": "delete statement",
+      "original": "register_failure()",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index e71c1c2..9f96327 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -922,8 +922,22 @@ class Path(ParamType):
+         allow_dash: bool = False,
+         path_type: type[t.Any] | None = None,
+         executable: bool = False,
++        allowed_extensions: cabc.Sequence[str] | None = None,
+     ):
+         self.exists = exists
++
++        if allowed_extensions is not None:
++            if not allowed_extensions:
++                raise ValueError("allowed_extensions must not be empty.")
++
++            allowed_extensions = tuple(
++                ext.lower() if ext.startswith(".") else f".{ext.lower()}"
++                for ext in allowed_extensions
++            )
++
++        #: Lower-case extensions (with leading dot) a value must end with,
++        #: or ``None`` for no restriction.
++        self.allowed_extensions: tuple[str, ...] | None = allowed_extensions
+         self.file_okay = file_okay
+         self.dir_okay = dir_okay
+         self.readable = readable
+@@ -952,6 +966,29 @@ class Path(ParamType):
+         )
+         return info_dict
+ 
++    def _check_extension(
++        self,
++        value: str | os.PathLike[str],
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> None:
++        assert self.allowed_extensions is not None
++        file_name = os.path.basename(os.fsdecode(value)).lower()
++
++        for ext in self.allowed_extensions:
++            if file_name.endswith(ext) and len(file_name) > len(ext):
++                return
++
++        self.fail(
++            _("{name} {filename!r} must have one of the extensions: {exts}.").format(
++                name=self.name.title(),
++                filename=format_filename(value),
++                exts=", ".join(self.allowed_extensions),
++            ),
++            param,
++            ctx,
++        )
++
+     def coerce_path_result(
+         self, value: str | os.PathLike[str]
+     ) -> str | bytes | os.PathLike[str]:
+@@ -976,6 +1013,9 @@ class Path(ParamType):
+         is_dash = self.file_okay and self.allow_dash and rv in (b"-", "-")
+ 
+         if not is_dash:
++            if self.allowed_extensions is not None:
++                self._check_extension(value, param, ctx)
++
+             if self.resolve_path:
+                 rv = os.path.realpath(rv)
+ 

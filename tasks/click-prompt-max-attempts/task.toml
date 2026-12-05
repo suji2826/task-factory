@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "infinity-loopers/click-prompt-max-attempts"
+version = "1.0.0"
+description = "Limit the number of invalid answers at a prompt"
+authors = []
+keywords = ["feature-development", "click", "python", "interactive-input"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0"
+base_ref = "8.3.3"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_type = "feature-development"
+category = "interactive-input"
+interaction = "terminal prompting and abort flow"
+difficulty = "medium"
+fail_to_pass_count = 13
+pass_to_pass_count = 1437
+mutation_score = 1.0
+generated_by = "claude-opus-5.5 (interactive proposal), validated by taskfactory"
+factory_version = "1.0.0"
+generated_at = "2026-12-05T14:52:56Z"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1200.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

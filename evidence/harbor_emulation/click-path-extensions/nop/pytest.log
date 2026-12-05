@@ -1,0 +1,404 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+..................................................x..................... [ 14%]
+........................................................................ [ 19%]
+..................................................................FFFFFF [ 24%]
+FFFFFFFFFF.F............................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+.....................sssssssssssssssssssss................ss............ [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+......................................                                   [100%]
+=================================== FAILURES ===================================
+__________________________ test_normalised_attribute ___________________________
+
+    def test_normalised_attribute():
+>       p = click.Path(allowed_extensions=["JSON", ".Yaml", "tar.gz"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:23: TypeError
+_________________________ test_empty_sequence_rejected _________________________
+
+    def test_empty_sequence_rejected():
+        with pytest.raises(ValueError, match="allowed_extensions must not be empty."):
+>           click.Path(allowed_extensions=[])
+E           TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:30: TypeError
+____________________________ test_accepted[a.json] _____________________________
+
+name = 'a.json'
+
+    @pytest.mark.parametrize("name", ["a.json", "dir/b.yaml", "DATA.JSON", "x.tar.gz"])
+    def test_accepted(name):
+>       result = run([name], allowed_extensions=["json", ".yaml", ".tar.gz"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json', '.yaml', '.tar.gz']}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+__________________________ test_accepted[dir/b.yaml] ___________________________
+
+name = 'dir/b.yaml'
+
+    @pytest.mark.parametrize("name", ["a.json", "dir/b.yaml", "DATA.JSON", "x.tar.gz"])
+    def test_accepted(name):
+>       result = run([name], allowed_extensions=["json", ".yaml", ".tar.gz"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json', '.yaml', '.tar.gz']}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+___________________________ test_accepted[DATA.JSON] ___________________________
+
+name = 'DATA.JSON'
+
+    @pytest.mark.parametrize("name", ["a.json", "dir/b.yaml", "DATA.JSON", "x.tar.gz"])
+    def test_accepted(name):
+>       result = run([name], allowed_extensions=["json", ".yaml", ".tar.gz"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json', '.yaml', '.tar.gz']}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+___________________________ test_accepted[x.tar.gz] ____________________________
+
+name = 'x.tar.gz'
+
+    @pytest.mark.parametrize("name", ["a.json", "dir/b.yaml", "DATA.JSON", "x.tar.gz"])
+    def test_accepted(name):
+>       result = run([name], allowed_extensions=["json", ".yaml", ".tar.gz"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json', '.yaml', '.tar.gz']}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+___________________________ test_rejected[notes.txt] ___________________________
+
+name = 'notes.txt'
+
+    @pytest.mark.parametrize("name", ["notes.txt", "json", ".json", "a.json.bak", "x.gz"])
+    def test_rejected(name):
+>       result = run([name], allowed_extensions=["json", ".yaml", ".tar.gz"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json', '.yaml', '.tar.gz']}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+_____________________________ test_rejected[json] ______________________________
+
+name = 'json'
+
+    @pytest.mark.parametrize("name", ["notes.txt", "json", ".json", "a.json.bak", "x.gz"])
+    def test_rejected(name):
+>       result = run([name], allowed_extensions=["json", ".yaml", ".tar.gz"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json', '.yaml', '.tar.gz']}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+_____________________________ test_rejected[.json] _____________________________
+
+name = '.json'
+
+    @pytest.mark.parametrize("name", ["notes.txt", "json", ".json", "a.json.bak", "x.gz"])
+    def test_rejected(name):
+>       result = run([name], allowed_extensions=["json", ".yaml", ".tar.gz"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json', '.yaml', '.tar.gz']}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+__________________________ test_rejected[a.json.bak] ___________________________
+
+name = 'a.json.bak'
+
+    @pytest.mark.parametrize("name", ["notes.txt", "json", ".json", "a.json.bak", "x.gz"])
+    def test_rejected(name):
+>       result = run([name], allowed_extensions=["json", ".yaml", ".tar.gz"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json', '.yaml', '.tar.gz']}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+_____________________________ test_rejected[x.gz] ______________________________
+
+name = 'x.gz'
+
+    @pytest.mark.parametrize("name", ["notes.txt", "json", ".json", "a.json.bak", "x.gz"])
+    def test_rejected(name):
+>       result = run([name], allowed_extensions=["json", ".yaml", ".tar.gz"])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json', '.yaml', '.tar.gz']}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+________________________ test_file_type_name_in_message ________________________
+
+    def test_file_type_name_in_message():
+>       result = run(["notes.txt"], allowed_extensions=["json", "yaml"], dir_okay=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json', 'yaml'], 'dir_okay': False}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+___________________ test_extension_checked_before_existence ____________________
+
+    def test_extension_checked_before_existence():
+>       result = run(["missing.txt"], allowed_extensions=["json"], exists=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json'], 'exists': True}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+_______________ test_existing_checks_still_apply_after_extension _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-126/test_existing_checks_still_app0')
+
+    def test_existing_checks_still_apply_after_extension(tmp_path):
+        missing = str(tmp_path / "missing.json")
+>       result = run([missing], allowed_extensions=["json"], exists=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json'], 'exists': True}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+_____________________________ test_dash_is_exempt ______________________________
+
+    def test_dash_is_exempt():
+>       result = run(["-"], allowed_extensions=["json"], allow_dash=True, dir_okay=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allow_dash': True, 'allowed_extensions': ['json'], 'dir_okay': False}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+_________________________ test_path_type_still_applied _________________________
+
+    def test_path_type_still_applied():
+>       result = run(["a.json"], allowed_extensions=["json"], path_type=pathlib.Path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extensions.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_path_extensions.py:19: in run
+    return CliRunner().invoke(make_cli(**kwargs), args)
+                              ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'allowed_extensions': ['json'], 'path_type': <class 'pathlib._local.Path'>}
+
+    def make_cli(**kwargs):
+        @click.command()
+>       @click.argument("src", type=click.Path(**kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:11: TypeError
+___________________________ test_info_dict_unchanged ___________________________
+
+    def test_info_dict_unchanged():
+>       info = click.Path(allowed_extensions=["json"]).to_info_dict()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'allowed_extensions'
+
+tests/test_feature_path_extensions.py:85: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_path_extensions.py::test_normalised_attribute - Typ...
+FAILED tests/test_feature_path_extensions.py::test_empty_sequence_rejected - ...
+FAILED tests/test_feature_path_extensions.py::test_accepted[a.json] - TypeErr...
+FAILED tests/test_feature_path_extensions.py::test_accepted[dir/b.yaml] - Typ...
+FAILED tests/test_feature_path_extensions.py::test_accepted[DATA.JSON] - Type...
+FAILED tests/test_feature_path_extensions.py::test_accepted[x.tar.gz] - TypeE...
+FAILED tests/test_feature_path_extensions.py::test_rejected[notes.txt] - Type...
+FAILED tests/test_feature_path_extensions.py::test_rejected[json] - TypeError...
+FAILED tests/test_feature_path_extensions.py::test_rejected[.json] - TypeErro...
+FAILED tests/test_feature_path_extensions.py::test_rejected[a.json.bak] - Typ...
+FAILED tests/test_feature_path_extensions.py::test_rejected[x.gz] - TypeError...
+FAILED tests/test_feature_path_extensions.py::test_file_type_name_in_message
+FAILED tests/test_feature_path_extensions.py::test_extension_checked_before_existence
+FAILED tests/test_feature_path_extensions.py::test_existing_checks_still_apply_after_extension
+FAILED tests/test_feature_path_extensions.py::test_dash_is_exempt - TypeError...
+FAILED tests/test_feature_path_extensions.py::test_path_type_still_applied - ...
+FAILED tests/test_feature_path_extensions.py::test_info_dict_unchanged - Type...
+17 failed, 1437 passed, 23 skipped, 30000 deselected, 1 xfailed in 4.77s
+pytest exit code: 1

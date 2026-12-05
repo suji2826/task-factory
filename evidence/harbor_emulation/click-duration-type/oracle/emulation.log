@@ -1,0 +1,6 @@
+$ solve.sh (exit 0)
+ M src/click/__init__.py
+ M src/click/types.py
+
+$ test.sh (exit 0)
+{"reward": 1.0, "fail_to_pass_total": 29, "fail_to_pass_passed": 29, "pass_to_pass_total": 1436, "pass_to_pass_failed_count": 0}

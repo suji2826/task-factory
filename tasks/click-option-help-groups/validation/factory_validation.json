@@ -1,0 +1,117 @@
+{
+  "spec_id": "click-option-help-groups",
+  "ok": true,
+  "problems": [],
+  "warnings": [],
+  "stats": {
+    "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "existing_tests_at_base": 1460,
+    "existing_passing_at_base": 1436,
+    "feature_tests": 8,
+    "feature_tests_passing_at_base_(guards)": 1,
+    "fail_to_pass": 7,
+    "pass_to_pass": 1437,
+    "flaky": 0,
+    "solution_files": [
+      "src/click/core.py"
+    ],
+    "solution_added_lines": 24,
+    "mutants": 9,
+    "mutants_killed": 9,
+    "mutation_score": 1.0
+  },
+  "fail_to_pass_count": 7,
+  "pass_to_pass_count": 1437,
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "src/click/core.py",
+      "line": 1198,
+      "operator": "delete statement",
+      "original": "groups: dict[str, list[tuple[str, str]]] = {}",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M02",
+      "file": "src/click/core.py",
+      "line": 1202,
+      "operator": "is None -> is not None",
+      "original": "            if rv is None:",
+      "replacement": "            if rv is not None:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M03",
+      "file": "src/click/core.py",
+      "line": 1203,
+      "operator": "delete statement",
+      "original": "continue",
+      "replacement": "                pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M04",
+      "file": "src/click/core.py",
+      "line": 1205,
+      "operator": "delete statement",
+      "original": "group = getattr(param, \"help_group\", None)",
+      "replacement": "            pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M05",
+      "file": "src/click/core.py",
+      "line": 1205,
+      "operator": "string literal emptied",
+      "original": "            group = getattr(param, \"help_group\", None)",
+      "replacement": "            group = getattr(param, \"\", None)\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M06",
+      "file": "src/click/core.py",
+      "line": 1207,
+      "operator": "is None -> is not None",
+      "original": "            if group is None:",
+      "replacement": "            if group is not None:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M07",
+      "file": "src/click/core.py",
+      "line": 1210,
+      "operator": "delete statement",
+      "original": "groups.setdefault(group, []).append(rv)",
+      "replacement": "                pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M08",
+      "file": "src/click/core.py",
+      "line": 1218,
+      "operator": "delete statement",
+      "original": "formatter.write_dl(records)",
+      "replacement": "                pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M09",
+      "file": "src/click/core.py",
+      "line": 2894,
+      "operator": "delete statement",
+      "original": "self.help_group = help_group",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    }
+  ]
+}

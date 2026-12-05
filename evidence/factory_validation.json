@@ -1,0 +1,1288 @@
+{
+  "repo": "pallets/click",
+  "base_commit": "c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0",
+  "base_ref": "8.3.3",
+  "factory_version": "1.0.0",
+  "results": [
+    {
+      "spec_id": "click-command-aliases",
+      "ok": true,
+      "problems": [],
+      "warnings": [
+        "surviving mutants (review for equivalence): ['M11 src/click/core.py:1981 (and -> or)']"
+      ],
+      "stats": {
+        "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "existing_tests_at_base": 1460,
+        "existing_passing_at_base": 1436,
+        "feature_tests": 12,
+        "feature_tests_passing_at_base_(guards)": 0,
+        "fail_to_pass": 12,
+        "pass_to_pass": 1436,
+        "flaky": 0,
+        "solution_files": [
+          "src/click/core.py"
+        ],
+        "solution_added_lines": 27,
+        "mutants": 16,
+        "mutants_killed": 15,
+        "mutation_score": 0.938
+      },
+      "fail_to_pass_count": 12,
+      "pass_to_pass_count": 1436,
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/core.py",
+          "line": 1010,
+          "operator": "delete statement",
+          "original": "self.aliases: tuple[str, ...] = tuple(aliases or ())",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M02",
+          "file": "src/click/core.py",
+          "line": 1010,
+          "operator": "or -> and",
+          "original": "        self.aliases: tuple[str, ...] = tuple(aliases or ())",
+          "replacement": "        self.aliases: tuple[str, ...] = tuple(aliases and ())\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M03",
+          "file": "src/click/core.py",
+          "line": 1817,
+          "operator": "delete statement",
+          "original": "cmd = self.commands.get(cmd_name)",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M04",
+          "file": "src/click/core.py",
+          "line": 1819,
+          "operator": "is None -> is not None",
+          "original": "        if cmd is None:",
+          "replacement": "        if cmd is not None:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M05",
+          "file": "src/click/core.py",
+          "line": 1821,
+          "operator": "string literal emptied",
+          "original": "                if cmd_name in getattr(candidate, \"aliases\", ()):",
+          "replacement": "                if cmd_name in getattr(candidate, \"\", ()):\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M06",
+          "file": "src/click/core.py",
+          "line": 1822,
+          "operator": "return value -> return None",
+          "original": "                    return candidate",
+          "replacement": "                    return None\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M07",
+          "file": "src/click/core.py",
+          "line": 1824,
+          "operator": "return value -> return None",
+          "original": "        return cmd",
+          "replacement": "        return None\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M08",
+          "file": "src/click/core.py",
+          "line": 1861,
+          "operator": "delete statement",
+          "original": "aliases = getattr(cmd, \"aliases\", ())",
+          "replacement": "                pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M09",
+          "file": "src/click/core.py",
+          "line": 1861,
+          "operator": "string literal emptied",
+          "original": "                aliases = getattr(cmd, \"aliases\", ())",
+          "replacement": "                aliases = getattr(cmd, \"\", ())\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M10",
+          "file": "src/click/core.py",
+          "line": 1864,
+          "operator": "delete statement",
+          "original": "subcommand = f\"{subcommand} ({', '.join(aliases)})\"",
+          "replacement": "                    pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M11",
+          "file": "src/click/core.py",
+          "line": 1981,
+          "operator": "and -> or",
+          "original": "        if cmd is not None and cmd_name not in self.commands:",
+          "replacement": "        if cmd is not None or cmd_name not in self.commands:\n",
+          "status": "survived",
+          "killed": false
+        },
+        {
+          "id": "M12",
+          "file": "src/click/core.py",
+          "line": 1981,
+          "operator": "is not None -> is None",
+          "original": "        if cmd is not None and cmd_name not in self.commands:",
+          "replacement": "        if cmd is None and cmd_name not in self.commands:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M13",
+          "file": "src/click/core.py",
+          "line": 1981,
+          "operator": "not in -> in",
+          "original": "        if cmd is not None and cmd_name not in self.commands:",
+          "replacement": "        if cmd is not None and cmd_name in self.commands:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M14",
+          "file": "src/click/core.py",
+          "line": 1984,
+          "operator": "delete statement",
+          "original": "cmd_name = registered_name",
+          "replacement": "                    pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M15",
+          "file": "src/click/core.py",
+          "line": 1985,
+          "operator": "break -> continue",
+          "original": "                    break",
+          "replacement": "                    continue\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M16",
+          "file": "src/click/core.py",
+          "line": 1985,
+          "operator": "delete statement",
+          "original": "break",
+          "replacement": "                    pass\n",
+          "status": "killed",
+          "killed": true
+        }
+      ]
+    },
+    {
+      "spec_id": "click-duration-type",
+      "ok": true,
+      "problems": [],
+      "warnings": [],
+      "stats": {
+        "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "existing_tests_at_base": 1460,
+        "existing_passing_at_base": 1436,
+        "feature_tests": 29,
+        "feature_tests_passing_at_base_(guards)": 0,
+        "fail_to_pass": 29,
+        "pass_to_pass": 1436,
+        "flaky": 0,
+        "solution_files": [
+          "src/click/__init__.py",
+          "src/click/types.py"
+        ],
+        "solution_added_lines": 92,
+        "mutants": 28,
+        "mutants_killed": 28,
+        "mutation_score": 1.0
+      },
+      "fail_to_pass_count": 29,
+      "pass_to_pass_count": 1436,
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/types.py",
+          "line": 749,
+          "operator": "delete statement",
+          "original": "name = \"duration\"",
+          "replacement": "    pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M02",
+          "file": "src/click/types.py",
+          "line": 749,
+          "operator": "string literal emptied",
+          "original": "    name = \"duration\"",
+          "replacement": "    name = \"\"\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M03",
+          "file": "src/click/types.py",
+          "line": 759,
+          "operator": "delete statement",
+          "original": "self.min = min",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M04",
+          "file": "src/click/types.py",
+          "line": 760,
+          "operator": "delete statement",
+          "original": "self.max = max",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M05",
+          "file": "src/click/types.py",
+          "line": 763,
+          "operator": "delete statement",
+          "original": "info_dict = super().to_info_dict()",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M06",
+          "file": "src/click/types.py",
+          "line": 764,
+          "operator": "delete statement",
+          "original": "info_dict[\"min\"] = self.min",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M07",
+          "file": "src/click/types.py",
+          "line": 764,
+          "operator": "string literal emptied",
+          "original": "        info_dict[\"min\"] = self.min",
+          "replacement": "        info_dict[\"\"] = self.min\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M08",
+          "file": "src/click/types.py",
+          "line": 765,
+          "operator": "delete statement",
+          "original": "info_dict[\"max\"] = self.max",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M09",
+          "file": "src/click/types.py",
+          "line": 765,
+          "operator": "string literal emptied",
+          "original": "        info_dict[\"max\"] = self.max",
+          "replacement": "        info_dict[\"\"] = self.max\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M10",
+          "file": "src/click/types.py",
+          "line": 766,
+          "operator": "return value -> return None",
+          "original": "        return info_dict",
+          "replacement": "        return None\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M11",
+          "file": "src/click/types.py",
+          "line": 772,
+          "operator": "delete statement",
+          "original": "rv = value",
+          "replacement": "            pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M12",
+          "file": "src/click/types.py",
+          "line": 774,
+          "operator": "delete statement",
+          "original": "text = str(value).strip()",
+          "replacement": "            pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M13",
+          "file": "src/click/types.py",
+          "line": 777,
+          "operator": "delete statement",
+          "original": "rv = timedelta(seconds=int(text))",
+          "replacement": "                pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M14",
+          "file": "src/click/types.py",
+          "line": 779,
+          "operator": "delete statement",
+          "original": "match = self._pattern.fullmatch(text)",
+          "replacement": "                pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M15",
+          "file": "src/click/types.py",
+          "line": 781,
+          "operator": "drop not",
+          "original": "                if not text or match is None or not any(match.groups()):",
+          "replacement": "                if text or match is None or not any(match.groups()):\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M16",
+          "file": "src/click/types.py",
+          "line": 781,
+          "operator": "is None -> is not None",
+          "original": "                if not text or match is None or not any(match.groups()):",
+          "replacement": "                if not text or match is not None or not any(match.groups()):\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M17",
+          "file": "src/click/types.py",
+          "line": 781,
+          "operator": "or -> and",
+          "original": "                if not text or match is None or not any(match.groups()):",
+          "replacement": "                if not text or match is None and not any(match.groups()):\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M18",
+          "file": "src/click/types.py",
+          "line": 781,
+          "operator": "or -> and",
+          "original": "                if not text or match is None or not any(match.groups()):",
+          "replacement": "                if not text and match is None or not any(match.groups()):\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M19",
+          "file": "src/click/types.py",
+          "line": 788,
+          "operator": "delete statement",
+          "original": "parts = {k: int(v) for k, v in match.groupdict().items() if v}",
+          "replacement": "                pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M20",
+          "file": "src/click/types.py",
+          "line": 797,
+          "operator": "and -> or",
+          "original": "        if self.min is not None and rv < self.min:",
+          "replacement": "        if self.min is not None or rv < self.min:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M21",
+          "file": "src/click/types.py",
+          "line": 797,
+          "operator": "cmp < -> <=",
+          "original": "        if self.min is not None and rv < self.min:",
+          "replacement": "        if self.min is not None and rv <= self.min:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M22",
+          "file": "src/click/types.py",
+          "line": 797,
+          "operator": "is not None -> is None",
+          "original": "        if self.min is not None and rv < self.min:",
+          "replacement": "        if self.min is None and rv < self.min:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M23",
+          "file": "src/click/types.py",
+          "line": 806,
+          "operator": "and -> or",
+          "original": "        if self.max is not None and rv > self.max:",
+          "replacement": "        if self.max is not None or rv > self.max:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M24",
+          "file": "src/click/types.py",
+          "line": 806,
+          "operator": "cmp > -> >=",
+          "original": "        if self.max is not None and rv > self.max:",
+          "replacement": "        if self.max is not None and rv >= self.max:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M25",
+          "file": "src/click/types.py",
+          "line": 806,
+          "operator": "is not None -> is None",
+          "original": "        if self.max is not None and rv > self.max:",
+          "replacement": "        if self.max is None and rv > self.max:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M26",
+          "file": "src/click/types.py",
+          "line": 815,
+          "operator": "return value -> return None",
+          "original": "        return rv",
+          "replacement": "        return None\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M27",
+          "file": "src/click/types.py",
+          "line": 818,
+          "operator": "return value -> return None",
+          "original": "        return \"Duration\"",
+          "replacement": "        return None\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M28",
+          "file": "src/click/types.py",
+          "line": 818,
+          "operator": "string literal emptied",
+          "original": "        return \"Duration\"",
+          "replacement": "        return \"\"\n",
+          "status": "killed",
+          "killed": true
+        }
+      ]
+    },
+    {
+      "spec_id": "click-exclusive-options",
+      "ok": true,
+      "problems": [],
+      "warnings": [
+        "surviving mutants (review for equivalence): ['M11 src/click/core.py:1268 (or -> and)', 'M12 src/click/core.py:1269 (delete statement)']"
+      ],
+      "stats": {
+        "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "existing_tests_at_base": 1460,
+        "existing_passing_at_base": 1436,
+        "feature_tests": 14,
+        "feature_tests_passing_at_base_(guards)": 0,
+        "fail_to_pass": 14,
+        "pass_to_pass": 1436,
+        "flaky": 0,
+        "solution_files": [
+          "src/click/core.py"
+        ],
+        "solution_added_lines": 56,
+        "mutants": 23,
+        "mutants_killed": 21,
+        "mutation_score": 0.913
+      },
+      "fail_to_pass_count": 14,
+      "pass_to_pass_count": 1436,
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/core.py",
+          "line": 1250,
+          "operator": "delete statement",
+          "original": "params = self.get_params(ctx)",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M02",
+          "file": "src/click/core.py",
+          "line": 1251,
+          "operator": "delete statement",
+          "original": "by_name = {p.name: p for p in params if p.name is not None}",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M03",
+          "file": "src/click/core.py",
+          "line": 1251,
+          "operator": "is not None -> is None",
+          "original": "        by_name = {p.name: p for p in params if p.name is not None}",
+          "replacement": "        by_name = {p.name: p for p in params if p.name is None}\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M04",
+          "file": "src/click/core.py",
+          "line": 1252,
+          "operator": "delete statement",
+          "original": "explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M05",
+          "file": "src/click/core.py",
+          "line": 1255,
+          "operator": "delete statement",
+          "original": "exclusive_with = getattr(param, \"exclusive_with\", ())",
+          "replacement": "            pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M06",
+          "file": "src/click/core.py",
+          "line": 1255,
+          "operator": "string literal emptied",
+          "original": "            exclusive_with = getattr(param, \"exclusive_with\", ())",
+          "replacement": "            exclusive_with = getattr(param, \"\", ())\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M07",
+          "file": "src/click/core.py",
+          "line": 1258,
+          "operator": "not in -> in",
+          "original": "                if other_name not in by_name:",
+          "replacement": "                if other_name in by_name:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M08",
+          "file": "src/click/core.py",
+          "line": 1264,
+          "operator": "not in -> in",
+          "original": "            if ctx.get_parameter_source(param.name) not in explicit:  # type: ignore[arg-type]",
+          "replacement": "            if ctx.get_parameter_source(param.name) in explicit:  # type: ignore[arg-type]\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M09",
+          "file": "src/click/core.py",
+          "line": 1265,
+          "operator": "delete statement",
+          "original": "continue",
+          "replacement": "                pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M10",
+          "file": "src/click/core.py",
+          "line": 1268,
+          "operator": "is None -> is not None",
+          "original": "                if other is param or other.name is None:",
+          "replacement": "                if other is param or other.name is not None:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M11",
+          "file": "src/click/core.py",
+          "line": 1268,
+          "operator": "or -> and",
+          "original": "                if other is param or other.name is None:",
+          "replacement": "                if other is param and other.name is None:\n",
+          "status": "survived",
+          "killed": false
+        },
+        {
+          "id": "M12",
+          "file": "src/click/core.py",
+          "line": 1269,
+          "operator": "delete statement",
+          "original": "continue",
+          "replacement": "                    pass\n",
+          "status": "survived",
+          "killed": false
+        },
+        {
+          "id": "M13",
+          "file": "src/click/core.py",
+          "line": 1271,
+          "operator": "or -> and",
+          "original": "                linked = other.name in exclusive_with or param.name in getattr(",
+          "replacement": "                linked = other.name in exclusive_with and param.name in getattr(\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M14",
+          "file": "src/click/core.py",
+          "line": 1272,
+          "operator": "string literal emptied",
+          "original": "                    other, \"exclusive_with\", ()",
+          "replacement": "                    other, \"\", ()\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M15",
+          "file": "src/click/core.py",
+          "line": 1275,
+          "operator": "and -> or",
+          "original": "                if linked and ctx.get_parameter_source(other.name) in explicit:",
+          "replacement": "                if linked or ctx.get_parameter_source(other.name) in explicit:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M16",
+          "file": "src/click/core.py",
+          "line": 1297,
+          "operator": "drop not",
+          "original": "        if not ctx.resilient_parsing:",
+          "replacement": "        if ctx.resilient_parsing:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M17",
+          "file": "src/click/core.py",
+          "line": 1298,
+          "operator": "delete statement",
+          "original": "self._check_exclusive_options(ctx)",
+          "replacement": "            pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M18",
+          "file": "src/click/core.py",
+          "line": 2092,
+          "operator": "and -> or",
+          "original": "    if isinstance(param, Option) and param.opts:",
+          "replacement": "    if isinstance(param, Option) or param.opts:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M19",
+          "file": "src/click/core.py",
+          "line": 2093,
+          "operator": "max -> min",
+          "original": "        return max(param.opts, key=len)",
+          "replacement": "        return min(param.opts, key=len)\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M20",
+          "file": "src/click/core.py",
+          "line": 2093,
+          "operator": "return value -> return None",
+          "original": "        return max(param.opts, key=len)",
+          "replacement": "        return None\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M21",
+          "file": "src/click/core.py",
+          "line": 2095,
+          "operator": "return value -> return None",
+          "original": "    return param.human_readable_name",
+          "replacement": "    return None\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M22",
+          "file": "src/click/core.py",
+          "line": 2928,
+          "operator": "delete statement",
+          "original": "self.exclusive_with: tuple[str, ...] = tuple(exclusive_with or ())",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M23",
+          "file": "src/click/core.py",
+          "line": 2928,
+          "operator": "or -> and",
+          "original": "        self.exclusive_with: tuple[str, ...] = tuple(exclusive_with or ())",
+          "replacement": "        self.exclusive_with: tuple[str, ...] = tuple(exclusive_with and ())\n",
+          "status": "killed",
+          "killed": true
+        }
+      ]
+    },
+    {
+      "spec_id": "click-option-help-groups",
+      "ok": true,
+      "problems": [],
+      "warnings": [],
+      "stats": {
+        "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "existing_tests_at_base": 1460,
+        "existing_passing_at_base": 1436,
+        "feature_tests": 8,
+        "feature_tests_passing_at_base_(guards)": 1,
+        "fail_to_pass": 7,
+        "pass_to_pass": 1437,
+        "flaky": 0,
+        "solution_files": [
+          "src/click/core.py"
+        ],
+        "solution_added_lines": 24,
+        "mutants": 9,
+        "mutants_killed": 9,
+        "mutation_score": 1.0
+      },
+      "fail_to_pass_count": 7,
+      "pass_to_pass_count": 1437,
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/core.py",
+          "line": 1198,
+          "operator": "delete statement",
+          "original": "groups: dict[str, list[tuple[str, str]]] = {}",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M02",
+          "file": "src/click/core.py",
+          "line": 1202,
+          "operator": "is None -> is not None",
+          "original": "            if rv is None:",
+          "replacement": "            if rv is not None:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M03",
+          "file": "src/click/core.py",
+          "line": 1203,
+          "operator": "delete statement",
+          "original": "continue",
+          "replacement": "                pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M04",
+          "file": "src/click/core.py",
+          "line": 1205,
+          "operator": "delete statement",
+          "original": "group = getattr(param, \"help_group\", None)",
+          "replacement": "            pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M05",
+          "file": "src/click/core.py",
+          "line": 1205,
+          "operator": "string literal emptied",
+          "original": "            group = getattr(param, \"help_group\", None)",
+          "replacement": "            group = getattr(param, \"\", None)\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M06",
+          "file": "src/click/core.py",
+          "line": 1207,
+          "operator": "is None -> is not None",
+          "original": "            if group is None:",
+          "replacement": "            if group is not None:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M07",
+          "file": "src/click/core.py",
+          "line": 1210,
+          "operator": "delete statement",
+          "original": "groups.setdefault(group, []).append(rv)",
+          "replacement": "                pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M08",
+          "file": "src/click/core.py",
+          "line": 1218,
+          "operator": "delete statement",
+          "original": "formatter.write_dl(records)",
+          "replacement": "                pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M09",
+          "file": "src/click/core.py",
+          "line": 2894,
+          "operator": "delete statement",
+          "original": "self.help_group = help_group",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        }
+      ]
+    },
+    {
+      "spec_id": "click-path-extensions",
+      "ok": true,
+      "problems": [],
+      "warnings": [
+        "surviving mutants (review for equivalence): ['M06 src/click/types.py:975 (delete statement)']"
+      ],
+      "stats": {
+        "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "existing_tests_at_base": 1460,
+        "existing_passing_at_base": 1436,
+        "feature_tests": 18,
+        "feature_tests_passing_at_base_(guards)": 1,
+        "fail_to_pass": 17,
+        "pass_to_pass": 1437,
+        "flaky": 0,
+        "solution_files": [
+          "src/click/types.py"
+        ],
+        "solution_added_lines": 40,
+        "mutants": 12,
+        "mutants_killed": 11,
+        "mutation_score": 0.917
+      },
+      "fail_to_pass_count": 17,
+      "pass_to_pass_count": 1437,
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/types.py",
+          "line": 929,
+          "operator": "is not None -> is None",
+          "original": "        if allowed_extensions is not None:",
+          "replacement": "        if allowed_extensions is None:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M02",
+          "file": "src/click/types.py",
+          "line": 930,
+          "operator": "drop not",
+          "original": "            if not allowed_extensions:",
+          "replacement": "            if allowed_extensions:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M03",
+          "file": "src/click/types.py",
+          "line": 931,
+          "operator": "delete statement",
+          "original": "raise ValueError(\"allowed_extensions must not be empty.\")",
+          "replacement": "                pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M04",
+          "file": "src/click/types.py",
+          "line": 931,
+          "operator": "string literal emptied",
+          "original": "                raise ValueError(\"allowed_extensions must not be empty.\")",
+          "replacement": "                raise ValueError(\"\")\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M05",
+          "file": "src/click/types.py",
+          "line": 940,
+          "operator": "delete statement",
+          "original": "self.allowed_extensions: tuple[str, ...] | None = allowed_extensions",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M06",
+          "file": "src/click/types.py",
+          "line": 975,
+          "operator": "delete statement",
+          "original": "assert self.allowed_extensions is not None",
+          "replacement": "        pass\n",
+          "status": "survived",
+          "killed": false
+        },
+        {
+          "id": "M07",
+          "file": "src/click/types.py",
+          "line": 975,
+          "operator": "is not None -> is None",
+          "original": "        assert self.allowed_extensions is not None",
+          "replacement": "        assert self.allowed_extensions is None\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M08",
+          "file": "src/click/types.py",
+          "line": 976,
+          "operator": "delete statement",
+          "original": "file_name = os.path.basename(os.fsdecode(value)).lower()",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M09",
+          "file": "src/click/types.py",
+          "line": 979,
+          "operator": "and -> or",
+          "original": "            if file_name.endswith(ext) and len(file_name) > len(ext):",
+          "replacement": "            if file_name.endswith(ext) or len(file_name) > len(ext):\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M10",
+          "file": "src/click/types.py",
+          "line": 979,
+          "operator": "cmp > -> >=",
+          "original": "            if file_name.endswith(ext) and len(file_name) > len(ext):",
+          "replacement": "            if file_name.endswith(ext) and len(file_name) >= len(ext):\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M11",
+          "file": "src/click/types.py",
+          "line": 1016,
+          "operator": "is not None -> is None",
+          "original": "            if self.allowed_extensions is not None:",
+          "replacement": "            if self.allowed_extensions is None:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M12",
+          "file": "src/click/types.py",
+          "line": 1017,
+          "operator": "delete statement",
+          "original": "self._check_extension(value, param, ctx)",
+          "replacement": "                pass\n",
+          "status": "killed",
+          "killed": true
+        }
+      ]
+    },
+    {
+      "spec_id": "click-prompt-max-attempts",
+      "ok": true,
+      "problems": [],
+      "warnings": [],
+      "stats": {
+        "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+        "existing_tests_at_base": 1460,
+        "existing_passing_at_base": 1436,
+        "feature_tests": 14,
+        "feature_tests_passing_at_base_(guards)": 1,
+        "fail_to_pass": 13,
+        "pass_to_pass": 1437,
+        "flaky": 0,
+        "solution_files": [
+          "src/click/core.py",
+          "src/click/termui.py"
+        ],
+        "solution_added_lines": 36,
+        "mutants": 23,
+        "mutants_killed": 23,
+        "mutation_score": 1.0
+      },
+      "fail_to_pass_count": 13,
+      "pass_to_pass_count": 1437,
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/core.py",
+          "line": 2764,
+          "operator": "and -> or",
+          "original": "        if prompt_max_attempts is not None and prompt_max_attempts < 1:",
+          "replacement": "        if prompt_max_attempts is not None or prompt_max_attempts < 1:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M02",
+          "file": "src/click/core.py",
+          "line": 2764,
+          "operator": "cmp < -> <=",
+          "original": "        if prompt_max_attempts is not None and prompt_max_attempts < 1:",
+          "replacement": "        if prompt_max_attempts is not None and prompt_max_attempts <= 1:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M03",
+          "file": "src/click/core.py",
+          "line": 2764,
+          "operator": "is not None -> is None",
+          "original": "        if prompt_max_attempts is not None and prompt_max_attempts < 1:",
+          "replacement": "        if prompt_max_attempts is None and prompt_max_attempts < 1:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M04",
+          "file": "src/click/core.py",
+          "line": 2765,
+          "operator": "delete statement",
+          "original": "raise ValueError(\"'prompt_max_attempts' must be at least 1.\")",
+          "replacement": "            pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M05",
+          "file": "src/click/core.py",
+          "line": 2765,
+          "operator": "string literal emptied",
+          "original": "            raise ValueError(\"'prompt_max_attempts' must be at least 1.\")",
+          "replacement": "            raise ValueError(\"\")\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M06",
+          "file": "src/click/core.py",
+          "line": 2795,
+          "operator": "delete statement",
+          "original": "self.prompt_max_attempts = prompt_max_attempts",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M07",
+          "file": "src/click/core.py",
+          "line": 3221,
+          "operator": "is not None -> is None",
+          "original": "        if self.prompt_max_attempts is not None:",
+          "replacement": "        if self.prompt_max_attempts is None:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M08",
+          "file": "src/click/core.py",
+          "line": 3222,
+          "operator": "delete statement",
+          "original": "prompt_kwargs[\"max_attempts\"] = self.prompt_max_attempts",
+          "replacement": "            pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M09",
+          "file": "src/click/core.py",
+          "line": 3222,
+          "operator": "string literal emptied",
+          "original": "            prompt_kwargs[\"max_attempts\"] = self.prompt_max_attempts",
+          "replacement": "            prompt_kwargs[\"\"] = self.prompt_max_attempts\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M10",
+          "file": "src/click/termui.py",
+          "line": 169,
+          "operator": "and -> or",
+          "original": "    if max_attempts is not None and max_attempts < 1:",
+          "replacement": "    if max_attempts is not None or max_attempts < 1:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M11",
+          "file": "src/click/termui.py",
+          "line": 169,
+          "operator": "cmp < -> <=",
+          "original": "    if max_attempts is not None and max_attempts < 1:",
+          "replacement": "    if max_attempts is not None and max_attempts <= 1:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M12",
+          "file": "src/click/termui.py",
+          "line": 169,
+          "operator": "is not None -> is None",
+          "original": "    if max_attempts is not None and max_attempts < 1:",
+          "replacement": "    if max_attempts is None and max_attempts < 1:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M13",
+          "file": "src/click/termui.py",
+          "line": 170,
+          "operator": "delete statement",
+          "original": "raise ValueError(\"max_attempts must be at least 1.\")",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M14",
+          "file": "src/click/termui.py",
+          "line": 170,
+          "operator": "string literal emptied",
+          "original": "        raise ValueError(\"max_attempts must be at least 1.\")",
+          "replacement": "        raise ValueError(\"\")\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M15",
+          "file": "src/click/termui.py",
+          "line": 178,
+          "operator": "delete statement",
+          "original": "nonlocal failed_attempts",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M16",
+          "file": "src/click/termui.py",
+          "line": 179,
+          "operator": "+1 -> +0",
+          "original": "        failed_attempts += 1",
+          "replacement": "        failed_attempts += 0\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M17",
+          "file": "src/click/termui.py",
+          "line": 179,
+          "operator": "delete statement",
+          "original": "failed_attempts += 1",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M18",
+          "file": "src/click/termui.py",
+          "line": 181,
+          "operator": "and -> or",
+          "original": "        if max_attempts is not None and failed_attempts >= max_attempts:",
+          "replacement": "        if max_attempts is not None or failed_attempts >= max_attempts:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M19",
+          "file": "src/click/termui.py",
+          "line": 181,
+          "operator": "cmp >= -> >",
+          "original": "        if max_attempts is not None and failed_attempts >= max_attempts:",
+          "replacement": "        if max_attempts is not None and failed_attempts > max_attempts:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M20",
+          "file": "src/click/termui.py",
+          "line": 181,
+          "operator": "is not None -> is None",
+          "original": "        if max_attempts is not None and failed_attempts >= max_attempts:",
+          "replacement": "        if max_attempts is None and failed_attempts >= max_attempts:\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M21",
+          "file": "src/click/termui.py",
+          "line": 190,
+          "operator": "delete statement",
+          "original": "raise Abort()",
+          "replacement": "            pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M22",
+          "file": "src/click/termui.py",
+          "line": 217,
+          "operator": "delete statement",
+          "original": "register_failure()",
+          "replacement": "            pass\n",
+          "status": "killed",
+          "killed": true
+        },
+        {
+          "id": "M23",
+          "file": "src/click/termui.py",
+          "line": 229,
+          "operator": "delete statement",
+          "original": "register_failure()",
+          "replacement": "        pass\n",
+          "status": "killed",
+          "killed": true
+        }
+      ]
+    }
+  ]
+}

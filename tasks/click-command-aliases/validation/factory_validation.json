@@ -1,0 +1,189 @@
+{
+  "spec_id": "click-command-aliases",
+  "ok": true,
+  "problems": [],
+  "warnings": [
+    "surviving mutants (review for equivalence): ['M11 src/click/core.py:1981 (and -> or)']"
+  ],
+  "stats": {
+    "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "existing_tests_at_base": 1460,
+    "existing_passing_at_base": 1436,
+    "feature_tests": 12,
+    "feature_tests_passing_at_base_(guards)": 0,
+    "fail_to_pass": 12,
+    "pass_to_pass": 1436,
+    "flaky": 0,
+    "solution_files": [
+      "src/click/core.py"
+    ],
+    "solution_added_lines": 27,
+    "mutants": 16,
+    "mutants_killed": 15,
+    "mutation_score": 0.938
+  },
+  "fail_to_pass_count": 12,
+  "pass_to_pass_count": 1436,
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "src/click/core.py",
+      "line": 1010,
+      "operator": "delete statement",
+      "original": "self.aliases: tuple[str, ...] = tuple(aliases or ())",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M02",
+      "file": "src/click/core.py",
+      "line": 1010,
+      "operator": "or -> and",
+      "original": "        self.aliases: tuple[str, ...] = tuple(aliases or ())",
+      "replacement": "        self.aliases: tuple[str, ...] = tuple(aliases and ())\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M03",
+      "file": "src/click/core.py",
+      "line": 1817,
+      "operator": "delete statement",
+      "original": "cmd = self.commands.get(cmd_name)",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M04",
+      "file": "src/click/core.py",
+      "line": 1819,
+      "operator": "is None -> is not None",
+      "original": "        if cmd is None:",
+      "replacement": "        if cmd is not None:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M05",
+      "file": "src/click/core.py",
+      "line": 1821,
+      "operator": "string literal emptied",
+      "original": "                if cmd_name in getattr(candidate, \"aliases\", ()):",
+      "replacement": "                if cmd_name in getattr(candidate, \"\", ()):\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M06",
+      "file": "src/click/core.py",
+      "line": 1822,
+      "operator": "return value -> return None",
+      "original": "                    return candidate",
+      "replacement": "                    return None\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M07",
+      "file": "src/click/core.py",
+      "line": 1824,
+      "operator": "return value -> return None",
+      "original": "        return cmd",
+      "replacement": "        return None\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M08",
+      "file": "src/click/core.py",
+      "line": 1861,
+      "operator": "delete statement",
+      "original": "aliases = getattr(cmd, \"aliases\", ())",
+      "replacement": "                pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M09",
+      "file": "src/click/core.py",
+      "line": 1861,
+      "operator": "string literal emptied",
+      "original": "                aliases = getattr(cmd, \"aliases\", ())",
+      "replacement": "                aliases = getattr(cmd, \"\", ())\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M10",
+      "file": "src/click/core.py",
+      "line": 1864,
+      "operator": "delete statement",
+      "original": "subcommand = f\"{subcommand} ({', '.join(aliases)})\"",
+      "replacement": "                    pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M11",
+      "file": "src/click/core.py",
+      "line": 1981,
+      "operator": "and -> or",
+      "original": "        if cmd is not None and cmd_name not in self.commands:",
+      "replacement": "        if cmd is not None or cmd_name not in self.commands:\n",
+      "status": "survived",
+      "killed": false
+    },
+    {
+      "id": "M12",
+      "file": "src/click/core.py",
+      "line": 1981,
+      "operator": "is not None -> is None",
+      "original": "        if cmd is not None and cmd_name not in self.commands:",
+      "replacement": "        if cmd is None and cmd_name not in self.commands:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M13",
+      "file": "src/click/core.py",
+      "line": 1981,
+      "operator": "not in -> in",
+      "original": "        if cmd is not None and cmd_name not in self.commands:",
+      "replacement": "        if cmd is not None and cmd_name in self.commands:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M14",
+      "file": "src/click/core.py",
+      "line": 1984,
+      "operator": "delete statement",
+      "original": "cmd_name = registered_name",
+      "replacement": "                    pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M15",
+      "file": "src/click/core.py",
+      "line": 1985,
+      "operator": "break -> continue",
+      "original": "                    break",
+      "replacement": "                    continue\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M16",
+      "file": "src/click/core.py",
+      "line": 1985,
+      "operator": "delete statement",
+      "original": "break",
+      "replacement": "                    pass\n",
+      "status": "killed",
+      "killed": true
+    }
+  ]
+}

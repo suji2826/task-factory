@@ -1,0 +1,7 @@
+id = "click-option-help-groups"
+title = "Group options into named sections in --help"
+category = "help-formatting"
+interaction = "help page rendering"
+difficulty = "easy"
+new_symbols = ["help_group"]
+generated_by = "claude-opus-5.5 (interactive proposal), validated by taskfactory"

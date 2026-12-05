@@ -1,0 +1,9 @@
+[
+  "tests/test_feature_help_groups.py::test_attribute_default_none",
+  "tests/test_feature_help_groups.py::test_exact_group_help_output",
+  "tests/test_feature_help_groups.py::test_group_title_used_verbatim",
+  "tests/test_feature_help_groups.py::test_grouped_options_still_parse",
+  "tests/test_feature_help_groups.py::test_hidden_only_group_not_rendered",
+  "tests/test_feature_help_groups.py::test_no_default_section_when_everything_grouped",
+  "tests/test_feature_help_groups.py::test_section_order_is_first_declaration_order"
+]

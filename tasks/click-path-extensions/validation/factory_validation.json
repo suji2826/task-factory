@@ -1,0 +1,149 @@
+{
+  "spec_id": "click-path-extensions",
+  "ok": true,
+  "problems": [],
+  "warnings": [
+    "surviving mutants (review for equivalence): ['M06 src/click/types.py:975 (delete statement)']"
+  ],
+  "stats": {
+    "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "existing_tests_at_base": 1460,
+    "existing_passing_at_base": 1436,
+    "feature_tests": 18,
+    "feature_tests_passing_at_base_(guards)": 1,
+    "fail_to_pass": 17,
+    "pass_to_pass": 1437,
+    "flaky": 0,
+    "solution_files": [
+      "src/click/types.py"
+    ],
+    "solution_added_lines": 40,
+    "mutants": 12,
+    "mutants_killed": 11,
+    "mutation_score": 0.917
+  },
+  "fail_to_pass_count": 17,
+  "pass_to_pass_count": 1437,
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "src/click/types.py",
+      "line": 929,
+      "operator": "is not None -> is None",
+      "original": "        if allowed_extensions is not None:",
+      "replacement": "        if allowed_extensions is None:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M02",
+      "file": "src/click/types.py",
+      "line": 930,
+      "operator": "drop not",
+      "original": "            if not allowed_extensions:",
+      "replacement": "            if allowed_extensions:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M03",
+      "file": "src/click/types.py",
+      "line": 931,
+      "operator": "delete statement",
+      "original": "raise ValueError(\"allowed_extensions must not be empty.\")",
+      "replacement": "                pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M04",
+      "file": "src/click/types.py",
+      "line": 931,
+      "operator": "string literal emptied",
+      "original": "                raise ValueError(\"allowed_extensions must not be empty.\")",
+      "replacement": "                raise ValueError(\"\")\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M05",
+      "file": "src/click/types.py",
+      "line": 940,
+      "operator": "delete statement",
+      "original": "self.allowed_extensions: tuple[str, ...] | None = allowed_extensions",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M06",
+      "file": "src/click/types.py",
+      "line": 975,
+      "operator": "delete statement",
+      "original": "assert self.allowed_extensions is not None",
+      "replacement": "        pass\n",
+      "status": "survived",
+      "killed": false
+    },
+    {
+      "id": "M07",
+      "file": "src/click/types.py",
+      "line": 975,
+      "operator": "is not None -> is None",
+      "original": "        assert self.allowed_extensions is not None",
+      "replacement": "        assert self.allowed_extensions is None\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M08",
+      "file": "src/click/types.py",
+      "line": 976,
+      "operator": "delete statement",
+      "original": "file_name = os.path.basename(os.fsdecode(value)).lower()",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M09",
+      "file": "src/click/types.py",
+      "line": 979,
+      "operator": "and -> or",
+      "original": "            if file_name.endswith(ext) and len(file_name) > len(ext):",
+      "replacement": "            if file_name.endswith(ext) or len(file_name) > len(ext):\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M10",
+      "file": "src/click/types.py",
+      "line": 979,
+      "operator": "cmp > -> >=",
+      "original": "            if file_name.endswith(ext) and len(file_name) > len(ext):",
+      "replacement": "            if file_name.endswith(ext) and len(file_name) >= len(ext):\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M11",
+      "file": "src/click/types.py",
+      "line": 1016,
+      "operator": "is not None -> is None",
+      "original": "            if self.allowed_extensions is not None:",
+      "replacement": "            if self.allowed_extensions is None:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M12",
+      "file": "src/click/types.py",
+      "line": 1017,
+      "operator": "delete statement",
+      "original": "self._check_extension(value, param, ctx)",
+      "replacement": "                pass\n",
+      "status": "killed",
+      "killed": true
+    }
+  ]
+}

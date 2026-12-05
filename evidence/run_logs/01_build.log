@@ -1,0 +1,38 @@
+[    0.0s] target pallets/click @ 8.3.3 = c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0
+[    0.0s] local runner: tests run on git worktrees with /home/claude/venv-tests/bin/python
+[    0.0s] [click-command-aliases] static checks
+[    0.1s] [click-command-aliases] base run (feature tests must fail, existing tests must pass)
+[    6.2s] [click-command-aliases] solved run x2 (everything must pass, deterministically)
+[   16.6s] [click-command-aliases] mutation testing: 16 mutants
+[   21.5s] [click-command-aliases] ACCEPTED f2p=12 p2p=1436 mutation=0.938
+[   21.5s] [click-duration-type] static checks
+[   21.6s] [click-duration-type] base run (feature tests must fail, existing tests must pass)
+[   27.4s] [click-duration-type] solved run x2 (everything must pass, deterministically)
+[   37.8s] [click-duration-type] mutation testing: 28 mutants
+[   45.5s] [click-duration-type] ACCEPTED f2p=29 p2p=1436 mutation=1.0
+[   45.5s] [click-exclusive-options] static checks
+[   45.5s] [click-exclusive-options] base run (feature tests must fail, existing tests must pass)
+[   51.4s] [click-exclusive-options] solved run x2 (everything must pass, deterministically)
+[   62.6s] [click-exclusive-options] mutation testing: 23 mutants
+[   69.9s] [click-exclusive-options] ACCEPTED f2p=14 p2p=1436 mutation=0.913
+[   69.9s] [click-option-help-groups] static checks
+[   70.0s] [click-option-help-groups] base run (feature tests must fail, existing tests must pass)
+[   75.4s] [click-option-help-groups] solved run x2 (everything must pass, deterministically)
+[   85.4s] [click-option-help-groups] mutation testing: 9 mutants
+[   88.3s] [click-option-help-groups] ACCEPTED f2p=7 p2p=1437 mutation=1.0
+[   88.3s] [click-path-extensions] static checks
+[   88.3s] [click-path-extensions] base run (feature tests must fail, existing tests must pass)
+[   94.4s] [click-path-extensions] solved run x2 (everything must pass, deterministically)
+[  104.7s] [click-path-extensions] mutation testing: 12 mutants
+[  108.6s] [click-path-extensions] ACCEPTED f2p=17 p2p=1437 mutation=0.917
+[  108.6s] [click-prompt-max-attempts] static checks
+[  108.7s] [click-prompt-max-attempts] base run (feature tests must fail, existing tests must pass)
+[  114.7s] [click-prompt-max-attempts] solved run x2 (everything must pass, deterministically)
+[  126.2s] [click-prompt-max-attempts] mutation testing: 23 mutants
+[  133.6s] [click-prompt-max-attempts] ACCEPTED f2p=13 p2p=1437 mutation=1.0
+[  133.6s] variation check: PASS (6 distinct categories)
+[  133.6s] 6/6 specs accepted -> /home/claude/task-factory/tasks
+
+real	2m13.707s
+user	2m4.864s
+sys	0m7.562s

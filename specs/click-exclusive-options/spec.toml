@@ -1,0 +1,7 @@
+id = "click-exclusive-options"
+title = "Support mutually exclusive options"
+category = "cross-parameter-validation"
+interaction = "parameter sources and usage errors"
+difficulty = "medium"
+new_symbols = ["exclusive_with"]
+generated_by = "claude-opus-5.5 (interactive proposal), validated by taskfactory"

@@ -1,0 +1,308 @@
+{
+  "spec_id": "click-duration-type",
+  "ok": true,
+  "problems": [],
+  "warnings": [],
+  "stats": {
+    "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "existing_tests_at_base": 1460,
+    "existing_passing_at_base": 1436,
+    "feature_tests": 29,
+    "feature_tests_passing_at_base_(guards)": 0,
+    "fail_to_pass": 29,
+    "pass_to_pass": 1436,
+    "flaky": 0,
+    "solution_files": [
+      "src/click/__init__.py",
+      "src/click/types.py"
+    ],
+    "solution_added_lines": 92,
+    "mutants": 28,
+    "mutants_killed": 28,
+    "mutation_score": 1.0
+  },
+  "fail_to_pass_count": 29,
+  "pass_to_pass_count": 1436,
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "src/click/types.py",
+      "line": 749,
+      "operator": "delete statement",
+      "original": "name = \"duration\"",
+      "replacement": "    pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M02",
+      "file": "src/click/types.py",
+      "line": 749,
+      "operator": "string literal emptied",
+      "original": "    name = \"duration\"",
+      "replacement": "    name = \"\"\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M03",
+      "file": "src/click/types.py",
+      "line": 759,
+      "operator": "delete statement",
+      "original": "self.min = min",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M04",
+      "file": "src/click/types.py",
+      "line": 760,
+      "operator": "delete statement",
+      "original": "self.max = max",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M05",
+      "file": "src/click/types.py",
+      "line": 763,
+      "operator": "delete statement",
+      "original": "info_dict = super().to_info_dict()",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M06",
+      "file": "src/click/types.py",
+      "line": 764,
+      "operator": "delete statement",
+      "original": "info_dict[\"min\"] = self.min",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M07",
+      "file": "src/click/types.py",
+      "line": 764,
+      "operator": "string literal emptied",
+      "original": "        info_dict[\"min\"] = self.min",
+      "replacement": "        info_dict[\"\"] = self.min\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M08",
+      "file": "src/click/types.py",
+      "line": 765,
+      "operator": "delete statement",
+      "original": "info_dict[\"max\"] = self.max",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M09",
+      "file": "src/click/types.py",
+      "line": 765,
+      "operator": "string literal emptied",
+      "original": "        info_dict[\"max\"] = self.max",
+      "replacement": "        info_dict[\"\"] = self.max\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M10",
+      "file": "src/click/types.py",
+      "line": 766,
+      "operator": "return value -> return None",
+      "original": "        return info_dict",
+      "replacement": "        return None\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M11",
+      "file": "src/click/types.py",
+      "line": 772,
+      "operator": "delete statement",
+      "original": "rv = value",
+      "replacement": "            pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M12",
+      "file": "src/click/types.py",
+      "line": 774,
+      "operator": "delete statement",
+      "original": "text = str(value).strip()",
+      "replacement": "            pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M13",
+      "file": "src/click/types.py",
+      "line": 777,
+      "operator": "delete statement",
+      "original": "rv = timedelta(seconds=int(text))",
+      "replacement": "                pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M14",
+      "file": "src/click/types.py",
+      "line": 779,
+      "operator": "delete statement",
+      "original": "match = self._pattern.fullmatch(text)",
+      "replacement": "                pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M15",
+      "file": "src/click/types.py",
+      "line": 781,
+      "operator": "drop not",
+      "original": "                if not text or match is None or not any(match.groups()):",
+      "replacement": "                if text or match is None or not any(match.groups()):\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M16",
+      "file": "src/click/types.py",
+      "line": 781,
+      "operator": "is None -> is not None",
+      "original": "                if not text or match is None or not any(match.groups()):",
+      "replacement": "                if not text or match is not None or not any(match.groups()):\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M17",
+      "file": "src/click/types.py",
+      "line": 781,
+      "operator": "or -> and",
+      "original": "                if not text or match is None or not any(match.groups()):",
+      "replacement": "                if not text or match is None and not any(match.groups()):\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M18",
+      "file": "src/click/types.py",
+      "line": 781,
+      "operator": "or -> and",
+      "original": "                if not text or match is None or not any(match.groups()):",
+      "replacement": "                if not text and match is None or not any(match.groups()):\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M19",
+      "file": "src/click/types.py",
+      "line": 788,
+      "operator": "delete statement",
+      "original": "parts = {k: int(v) for k, v in match.groupdict().items() if v}",
+      "replacement": "                pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M20",
+      "file": "src/click/types.py",
+      "line": 797,
+      "operator": "and -> or",
+      "original": "        if self.min is not None and rv < self.min:",
+      "replacement": "        if self.min is not None or rv < self.min:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M21",
+      "file": "src/click/types.py",
+      "line": 797,
+      "operator": "cmp < -> <=",
+      "original": "        if self.min is not None and rv < self.min:",
+      "replacement": "        if self.min is not None and rv <= self.min:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M22",
+      "file": "src/click/types.py",
+      "line": 797,
+      "operator": "is not None -> is None",
+      "original": "        if self.min is not None and rv < self.min:",
+      "replacement": "        if self.min is None and rv < self.min:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M23",
+      "file": "src/click/types.py",
+      "line": 806,
+      "operator": "and -> or",
+      "original": "        if self.max is not None and rv > self.max:",
+      "replacement": "        if self.max is not None or rv > self.max:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M24",
+      "file": "src/click/types.py",
+      "line": 806,
+      "operator": "cmp > -> >=",
+      "original": "        if self.max is not None and rv > self.max:",
+      "replacement": "        if self.max is not None and rv >= self.max:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M25",
+      "file": "src/click/types.py",
+      "line": 806,
+      "operator": "is not None -> is None",
+      "original": "        if self.max is not None and rv > self.max:",
+      "replacement": "        if self.max is None and rv > self.max:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M26",
+      "file": "src/click/types.py",
+      "line": 815,
+      "operator": "return value -> return None",
+      "original": "        return rv",
+      "replacement": "        return None\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M27",
+      "file": "src/click/types.py",
+      "line": 818,
+      "operator": "return value -> return None",
+      "original": "        return \"Duration\"",
+      "replacement": "        return None\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M28",
+      "file": "src/click/types.py",
+      "line": 818,
+      "operator": "string literal emptied",
+      "original": "        return \"Duration\"",
+      "replacement": "        return \"\"\n",
+      "status": "killed",
+      "killed": true
+    }
+  ]
+}

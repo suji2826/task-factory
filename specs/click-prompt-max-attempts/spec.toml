@@ -1,0 +1,7 @@
+id = "click-prompt-max-attempts"
+title = "Limit the number of invalid answers at a prompt"
+category = "interactive-input"
+interaction = "terminal prompting and abort flow"
+difficulty = "medium"
+new_symbols = ["max_attempts", "prompt_max_attempts"]
+generated_by = "claude-opus-5.5 (interactive proposal), validated by taskfactory"

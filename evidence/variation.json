@@ -1,0 +1,153 @@
+{
+  "ok": true,
+  "distinct_categories": 6,
+  "duplicate_categories": [],
+  "limits": {
+    "footprint_jaccard": 0.5,
+    "instruction_jaccard": 0.25
+  },
+  "footprints": {
+    "click-command-aliases": [
+      "src/click/core.py::Command",
+      "src/click/core.py::Group"
+    ],
+    "click-duration-type": [
+      "src/click/__init__.py::<module>",
+      "src/click/types.py::<module>",
+      "src/click/types.py::BoolParamType",
+      "src/click/types.py::Duration",
+      "src/click/types.py::__init__",
+      "src/click/types.py::__repr__",
+      "src/click/types.py::convert",
+      "src/click/types.py::to_info_dict"
+    ],
+    "click-exclusive-options": [
+      "src/click/core.py::Command",
+      "src/click/core.py::CommandCollection",
+      "src/click/core.py::Option",
+      "src/click/core.py::_check_exclusive_options",
+      "src/click/core.py::_exclusive_display_name"
+    ],
+    "click-option-help-groups": [
+      "src/click/core.py::Command",
+      "src/click/core.py::Option"
+    ],
+    "click-path-extensions": [
+      "src/click/types.py::Path",
+      "src/click/types.py::_check_extension"
+    ],
+    "click-prompt-max-attempts": [
+      "src/click/core.py::Option",
+      "src/click/termui.py::<module>",
+      "src/click/termui.py::prompt",
+      "src/click/termui.py::register_failure"
+    ]
+  },
+  "pairs": [
+    {
+      "a": "click-command-aliases",
+      "b": "click-duration-type",
+      "footprint_jaccard": 0.0,
+      "instruction_jaccard": 0.013,
+      "ok": true
+    },
+    {
+      "a": "click-command-aliases",
+      "b": "click-exclusive-options",
+      "footprint_jaccard": 0.167,
+      "instruction_jaccard": 0.029,
+      "ok": true
+    },
+    {
+      "a": "click-command-aliases",
+      "b": "click-option-help-groups",
+      "footprint_jaccard": 0.333,
+      "instruction_jaccard": 0.026,
+      "ok": true
+    },
+    {
+      "a": "click-command-aliases",
+      "b": "click-path-extensions",
+      "footprint_jaccard": 0.0,
+      "instruction_jaccard": 0.03,
+      "ok": true
+    },
+    {
+      "a": "click-command-aliases",
+      "b": "click-prompt-max-attempts",
+      "footprint_jaccard": 0.0,
+      "instruction_jaccard": 0.018,
+      "ok": true
+    },
+    {
+      "a": "click-duration-type",
+      "b": "click-exclusive-options",
+      "footprint_jaccard": 0.0,
+      "instruction_jaccard": 0.013,
+      "ok": true
+    },
+    {
+      "a": "click-duration-type",
+      "b": "click-option-help-groups",
+      "footprint_jaccard": 0.0,
+      "instruction_jaccard": 0.014,
+      "ok": true
+    },
+    {
+      "a": "click-duration-type",
+      "b": "click-path-extensions",
+      "footprint_jaccard": 0.0,
+      "instruction_jaccard": 0.021,
+      "ok": true
+    },
+    {
+      "a": "click-duration-type",
+      "b": "click-prompt-max-attempts",
+      "footprint_jaccard": 0.0,
+      "instruction_jaccard": 0.016,
+      "ok": true
+    },
+    {
+      "a": "click-exclusive-options",
+      "b": "click-option-help-groups",
+      "footprint_jaccard": 0.4,
+      "instruction_jaccard": 0.047,
+      "ok": true
+    },
+    {
+      "a": "click-exclusive-options",
+      "b": "click-path-extensions",
+      "footprint_jaccard": 0.0,
+      "instruction_jaccard": 0.03,
+      "ok": true
+    },
+    {
+      "a": "click-exclusive-options",
+      "b": "click-prompt-max-attempts",
+      "footprint_jaccard": 0.125,
+      "instruction_jaccard": 0.017,
+      "ok": true
+    },
+    {
+      "a": "click-option-help-groups",
+      "b": "click-path-extensions",
+      "footprint_jaccard": 0.0,
+      "instruction_jaccard": 0.021,
+      "ok": true
+    },
+    {
+      "a": "click-option-help-groups",
+      "b": "click-prompt-max-attempts",
+      "footprint_jaccard": 0.2,
+      "instruction_jaccard": 0.016,
+      "ok": true
+    },
+    {
+      "a": "click-path-extensions",
+      "b": "click-prompt-max-attempts",
+      "footprint_jaccard": 0.0,
+      "instruction_jaccard": 0.019,
+      "ok": true
+    }
+  ]
+}

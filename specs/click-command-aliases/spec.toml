@@ -1,0 +1,7 @@
+id = "click-command-aliases"
+title = "Add command aliases to groups"
+category = "command-dispatch"
+interaction = "group subcommand resolution"
+difficulty = "medium"
+new_symbols = ["aliases"]
+generated_by = "claude-opus-5.5 (interactive proposal), validated by taskfactory"

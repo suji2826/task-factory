@@ -1,0 +1,12 @@
+[    6.1s] [click-command-aliases] emulated nop: reward=0.0 expected=0.0 OK
+[   12.3s] [click-command-aliases] emulated oracle: reward=1.0 expected=1.0 OK
+[   18.7s] [click-duration-type] emulated nop: reward=0.0 expected=0.0 OK
+[   25.0s] [click-duration-type] emulated oracle: reward=1.0 expected=1.0 OK
+[   32.2s] [click-exclusive-options] emulated nop: reward=0.0 expected=0.0 OK
+[   38.5s] [click-exclusive-options] emulated oracle: reward=1.0 expected=1.0 OK
+[   45.6s] [click-option-help-groups] emulated nop: reward=0.0 expected=0.0 OK
+[   52.8s] [click-option-help-groups] emulated oracle: reward=1.0 expected=1.0 OK
+[   59.8s] [click-path-extensions] emulated nop: reward=0.0 expected=0.0 OK
+[   65.4s] [click-path-extensions] emulated oracle: reward=1.0 expected=1.0 OK
+[   71.8s] [click-prompt-max-attempts] emulated nop: reward=0.0 expected=0.0 OK
+[   77.8s] [click-prompt-max-attempts] emulated oracle: reward=1.0 expected=1.0 OK

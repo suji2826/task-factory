@@ -1,0 +1,16 @@
+[
+  "tests/test_feature_exclusive.py::test_argument_can_be_exclusive_and_uses_human_readable_name",
+  "tests/test_feature_exclusive.py::test_attribute_is_tuple",
+  "tests/test_feature_exclusive.py::test_both_options_fail",
+  "tests/test_feature_exclusive.py::test_default_map_does_not_conflict",
+  "tests/test_feature_exclusive.py::test_defaults_do_not_conflict",
+  "tests/test_feature_exclusive.py::test_environment_variable_counts_as_explicit",
+  "tests/test_feature_exclusive.py::test_help_still_works_with_conflicting_args",
+  "tests/test_feature_exclusive.py::test_order_follows_declaration_not_command_line",
+  "tests/test_feature_exclusive.py::test_relation_is_symmetric_when_declared_on_later_option",
+  "tests/test_feature_exclusive.py::test_single_option_ok",
+  "tests/test_feature_exclusive.py::test_unknown_parameter_name_raises_type_error",
+  "tests/test_feature_exclusive.py::test_unrelated_options_unaffected",
+  "tests/test_feature_exclusive.py::test_works_in_group_subcommand[args0]",
+  "tests/test_feature_exclusive.py::test_works_in_group_subcommand[args1]"
+]

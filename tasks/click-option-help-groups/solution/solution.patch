@@ -1,0 +1,60 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..00c25b1 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1188,17 +1188,35 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
++        """Writes all the options into the formatter if they exist.
++
++        Options with a ``help_group`` are written to a separate section
++        titled with that group, after the default "Options" section.
++        Groups appear in the order their first option was declared.
++        """
+         opts = []
++        groups: dict[str, list[tuple[str, str]]] = {}
++
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+-            if rv is not None:
++            if rv is None:
++                continue
++
++            group = getattr(param, "help_group", None)
++
++            if group is None:
+                 opts.append(rv)
++            else:
++                groups.setdefault(group, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for title, records in groups.items():
++            with formatter.section(title):
++                formatter.write_dl(records)
++
+     def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the epilog into the formatter if it exists."""
+         if self.epilog:
+@@ -2755,6 +2773,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -2870,6 +2889,9 @@ class Option(Parameter):
+         self.help = help
+         self.show_default = show_default
+         self.show_choices = show_choices
++        #: Title of the help section this option is listed under. ``None``
++        #: lists it in the default "Options" section.
++        self.help_group = help_group
+         self.show_envvar = show_envvar
+ 
+         if __debug__:

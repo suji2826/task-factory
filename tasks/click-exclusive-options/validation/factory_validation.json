@@ -1,0 +1,259 @@
+{
+  "spec_id": "click-exclusive-options",
+  "ok": true,
+  "problems": [],
+  "warnings": [
+    "surviving mutants (review for equivalence): ['M11 src/click/core.py:1268 (or -> and)', 'M12 src/click/core.py:1269 (delete statement)']"
+  ],
+  "stats": {
+    "upstream_head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "existing_tests_at_base": 1460,
+    "existing_passing_at_base": 1436,
+    "feature_tests": 14,
+    "feature_tests_passing_at_base_(guards)": 0,
+    "fail_to_pass": 14,
+    "pass_to_pass": 1436,
+    "flaky": 0,
+    "solution_files": [
+      "src/click/core.py"
+    ],
+    "solution_added_lines": 56,
+    "mutants": 23,
+    "mutants_killed": 21,
+    "mutation_score": 0.913
+  },
+  "fail_to_pass_count": 14,
+  "pass_to_pass_count": 1436,
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "src/click/core.py",
+      "line": 1250,
+      "operator": "delete statement",
+      "original": "params = self.get_params(ctx)",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M02",
+      "file": "src/click/core.py",
+      "line": 1251,
+      "operator": "delete statement",
+      "original": "by_name = {p.name: p for p in params if p.name is not None}",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M03",
+      "file": "src/click/core.py",
+      "line": 1251,
+      "operator": "is not None -> is None",
+      "original": "        by_name = {p.name: p for p in params if p.name is not None}",
+      "replacement": "        by_name = {p.name: p for p in params if p.name is None}\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M04",
+      "file": "src/click/core.py",
+      "line": 1252,
+      "operator": "delete statement",
+      "original": "explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M05",
+      "file": "src/click/core.py",
+      "line": 1255,
+      "operator": "delete statement",
+      "original": "exclusive_with = getattr(param, \"exclusive_with\", ())",
+      "replacement": "            pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M06",
+      "file": "src/click/core.py",
+      "line": 1255,
+      "operator": "string literal emptied",
+      "original": "            exclusive_with = getattr(param, \"exclusive_with\", ())",
+      "replacement": "            exclusive_with = getattr(param, \"\", ())\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M07",
+      "file": "src/click/core.py",
+      "line": 1258,
+      "operator": "not in -> in",
+      "original": "                if other_name not in by_name:",
+      "replacement": "                if other_name in by_name:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M08",
+      "file": "src/click/core.py",
+      "line": 1264,
+      "operator": "not in -> in",
+      "original": "            if ctx.get_parameter_source(param.name) not in explicit:  # type: ignore[arg-type]",
+      "replacement": "            if ctx.get_parameter_source(param.name) in explicit:  # type: ignore[arg-type]\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M09",
+      "file": "src/click/core.py",
+      "line": 1265,
+      "operator": "delete statement",
+      "original": "continue",
+      "replacement": "                pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M10",
+      "file": "src/click/core.py",
+      "line": 1268,
+      "operator": "is None -> is not None",
+      "original": "                if other is param or other.name is None:",
+      "replacement": "                if other is param or other.name is not None:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M11",
+      "file": "src/click/core.py",
+      "line": 1268,
+      "operator": "or -> and",
+      "original": "                if other is param or other.name is None:",
+      "replacement": "                if other is param and other.name is None:\n",
+      "status": "survived",
+      "killed": false
+    },
+    {
+      "id": "M12",
+      "file": "src/click/core.py",
+      "line": 1269,
+      "operator": "delete statement",
+      "original": "continue",
+      "replacement": "                    pass\n",
+      "status": "survived",
+      "killed": false
+    },
+    {
+      "id": "M13",
+      "file": "src/click/core.py",
+      "line": 1271,
+      "operator": "or -> and",
+      "original": "                linked = other.name in exclusive_with or param.name in getattr(",
+      "replacement": "                linked = other.name in exclusive_with and param.name in getattr(\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M14",
+      "file": "src/click/core.py",
+      "line": 1272,
+      "operator": "string literal emptied",
+      "original": "                    other, \"exclusive_with\", ()",
+      "replacement": "                    other, \"\", ()\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M15",
+      "file": "src/click/core.py",
+      "line": 1275,
+      "operator": "and -> or",
+      "original": "                if linked and ctx.get_parameter_source(other.name) in explicit:",
+      "replacement": "                if linked or ctx.get_parameter_source(other.name) in explicit:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M16",
+      "file": "src/click/core.py",
+      "line": 1297,
+      "operator": "drop not",
+      "original": "        if not ctx.resilient_parsing:",
+      "replacement": "        if ctx.resilient_parsing:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M17",
+      "file": "src/click/core.py",
+      "line": 1298,
+      "operator": "delete statement",
+      "original": "self._check_exclusive_options(ctx)",
+      "replacement": "            pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M18",
+      "file": "src/click/core.py",
+      "line": 2092,
+      "operator": "and -> or",
+      "original": "    if isinstance(param, Option) and param.opts:",
+      "replacement": "    if isinstance(param, Option) or param.opts:\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M19",
+      "file": "src/click/core.py",
+      "line": 2093,
+      "operator": "max -> min",
+      "original": "        return max(param.opts, key=len)",
+      "replacement": "        return min(param.opts, key=len)\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M20",
+      "file": "src/click/core.py",
+      "line": 2093,
+      "operator": "return value -> return None",
+      "original": "        return max(param.opts, key=len)",
+      "replacement": "        return None\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M21",
+      "file": "src/click/core.py",
+      "line": 2095,
+      "operator": "return value -> return None",
+      "original": "    return param.human_readable_name",
+      "replacement": "    return None\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M22",
+      "file": "src/click/core.py",
+      "line": 2928,
+      "operator": "delete statement",
+      "original": "self.exclusive_with: tuple[str, ...] = tuple(exclusive_with or ())",
+      "replacement": "        pass\n",
+      "status": "killed",
+      "killed": true
+    },
+    {
+      "id": "M23",
+      "file": "src/click/core.py",
+      "line": 2928,
+      "operator": "or -> and",
+      "original": "        self.exclusive_with: tuple[str, ...] = tuple(exclusive_with or ())",
+      "replacement": "        self.exclusive_with: tuple[str, ...] = tuple(exclusive_with and ())\n",
+      "status": "killed",
+      "killed": true
+    }
+  ]
+}

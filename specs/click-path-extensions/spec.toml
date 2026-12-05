@@ -1,0 +1,7 @@
+id = "click-path-extensions"
+title = "Restrict click.Path to allowed file extensions"
+category = "filesystem-validation"
+interaction = "path parameter checks"
+difficulty = "easy"
+new_symbols = ["allowed_extensions"]
+generated_by = "replay:recorded via taskfactory propose"

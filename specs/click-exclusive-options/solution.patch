@@ -1,0 +1,95 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..b495bb6 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1245,6 +1245,45 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _check_exclusive_options(self, ctx: Context) -> None:
++        """Fail if two mutually exclusive options were explicitly provided."""
++        params = self.get_params(ctx)
++        by_name = {p.name: p for p in params if p.name is not None}
++        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++
++        for param in params:
++            exclusive_with = getattr(param, "exclusive_with", ())
++
++            for other_name in exclusive_with:
++                if other_name not in by_name:
++                    raise TypeError(
++                        f"{param.name!r} is declared exclusive with unknown"
++                        f" parameter {other_name!r}."
++                    )
++
++            if ctx.get_parameter_source(param.name) not in explicit:  # type: ignore[arg-type]
++                continue
++
++            for other in params:
++                if other is param or other.name is None:
++                    continue
++
++                linked = other.name in exclusive_with or param.name in getattr(
++                    other, "exclusive_with", ()
++                )
++
++                if linked and ctx.get_parameter_source(other.name) in explicit:
++                    raise UsageError(
++                        _(
++                            "Option {first!r} cannot be used together with"
++                            " {second!r}."
++                        ).format(
++                            first=_exclusive_display_name(param),
++                            second=_exclusive_display_name(other),
++                        ),
++                        ctx=ctx,
++                    )
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1255,6 +1294,9 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            self._check_exclusive_options(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2043,6 +2085,16 @@ class CommandCollection(Group):
+         return sorted(rv)
+ 
+ 
++def _exclusive_display_name(param: Parameter) -> str:
++    """The name shown for a parameter in mutual exclusion errors: its
++    longest option string, or its human readable name for arguments.
++    """
++    if isinstance(param, Option) and param.opts:
++        return max(param.opts, key=len)
++
++    return param.human_readable_name
++
++
+ def _check_iter(value: t.Any) -> cabc.Iterator[t.Any]:
+     """Check if the value is iterable but not a string. Raises a type
+     error, or return an iterator over the value.
+@@ -2755,6 +2807,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        exclusive_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -2870,6 +2923,9 @@ class Option(Parameter):
+         self.help = help
+         self.show_default = show_default
+         self.show_choices = show_choices
++        #: Names of other parameters that cannot be given together with
++        #: this option.
++        self.exclusive_with: tuple[str, ...] = tuple(exclusive_with or ())
+         self.show_envvar = show_envvar
+ 
+         if __debug__:
